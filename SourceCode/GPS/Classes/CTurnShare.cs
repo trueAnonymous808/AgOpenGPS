@@ -17,7 +17,7 @@ namespace AgOpenGPS
         public static readonly double[] KnotsDeg = { 4, 8, 13, 22, 32, 45 };
         public const double SlowKmh = 5, FastKmh = 9;
         public const double TauS = 20;              // seconds of turning a cell averages over
-        public const double Strength = 0.75;        // made up for so far only: too much would swing, a little less never does
+        public const double Strength = 0.75;        // made up for so far only (up to 13 degrees): too much would swing, a little less never does
         // (a sensor that reads too little one way: the wheels turn the tractor half as much again as they read. Cut off at 1.2
         // the rest was not known, and coming onto the line from that side it swung on)
         public const double MinShare = 0.5, MaxShare = 1.6, MaxSeen = 2;
@@ -161,7 +161,13 @@ namespace AgOpenGPS
         }
 
         /// <summary>The turning (as a wheel angle without slip, degrees) the wheels make at an angle: what the steering reckons with.</summary>
-        public double Turning(double wheelsDeg, double kmh) => wheelsDeg * (1 + (Measured(wheelsDeg, kmh) - 1) * Strength);
+        public double Turning(double wheelsDeg, double kmh) => wheelsDeg * (1 + (Measured(wheelsDeg, kmh) - 1) * StrengthAt(wheelsDeg));
+
+        // At the big angles nearly all of it: nothing swings there, but how far round the tractor gets at the wheels' stop is what
+        // turning onto the line in time hangs on. Reckoned with 22 degrees where it turned with 20, it ran a metre over. (With all
+        // of it a sensor off to one side is made up for too much: 14 cm over instead of 5.)
+        private const double BigStrength = 0.9;
+        private static double StrengthAt(double deg) => Strength + (BigStrength - Strength) * Math.Max(0, Math.Min(1, (Math.Abs(deg) - 13) / 9));
 
         /// <summary>
         /// How fast the turning changes for a wheel speed of 1, at middling angles: planned with the wheels' own speed, the

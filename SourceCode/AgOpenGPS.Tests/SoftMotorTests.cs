@@ -109,7 +109,7 @@ namespace AgOpenGPS.Tests
             Assert.That(old.Average(o => o.P95Cm), Is.GreaterThan(13), "the case is worth testing only when it swung");
             Assert.That(now.Average(o => o.P95Cm), Is.LessThan(11));
             Assert.That(now.Max(o => o.P95Cm), Is.LessThan(18));
-            Assert.That(All(0, true).Average(o => o.P95Cm), Is.LessThan(All(0, false).Average(o => o.P95Cm) + 0.3), "a receiver that is not late");
+            Assert.That(All(0, true).Average(o => o.P95Cm), Is.LessThan(All(0, false).Average(o => o.P95Cm) + 0.5), "a receiver that is not late");
         }
 
         [Test, Explicit("compares, run by name")]

@@ -217,9 +217,10 @@ namespace AgOpenGPS.Tests
         public void EntryHorizon_IsLongOnlyOffTheLine_AndForASlowSteering()
         {
             Assert.That(CSteerMpc.EntryHorizonS(3, 0.5, 8, 0.1, 0.02), Is.EqualTo(3), "on the line: the setting");
-            Assert.That(CSteerMpc.EntryHorizonS(3, 0.5, 5, 2, 0), Is.EqualTo(CSteerMpc.MaxEntryHorizonS));
+            Assert.That(CSteerMpc.EntryHorizonS(3, 0.5, 5, 2, 0), Is.EqualTo(13.1).Within(0.01));
+            Assert.That(CSteerMpc.EntryHorizonS(3, 0.5, 5, 2, 0, 9), Is.EqualTo(CSteerMpc.MaxEntryHorizonS), "coming steeply: the whole turn, up to the longest");
             Assert.That(CSteerMpc.EntryHorizonS(3, 0.1, 40, 2, 0), Is.EqualTo(4.3).Within(0.01), "a quick steering needs little more");
-            Assert.That(CSteerMpc.EntryHorizonS(3, 0.5, 5, 0, 0.5), Is.EqualTo(CSteerMpc.MaxEntryHorizonS), "turned away from it");
+            Assert.That(CSteerMpc.EntryHorizonS(3, 0.5, 5, 0, 0.5), Is.EqualTo(13.1).Within(0.01), "turned away from it");
             Assert.That(CSteerMpc.EntryHorizonS(5, 0, 60, 2, 0), Is.GreaterThanOrEqualTo(5), "never shorter than the setting");
         }
 

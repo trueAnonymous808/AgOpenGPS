@@ -141,8 +141,11 @@ namespace AgOpenGPS
         public double WeightHeading = PlainWeightHeading;     // m² per rad² of heading off the path
         public double WeightMove = 3e-5;       // per deg² of change in the angle asked for (1° ≈ 0.5 cm off the line)
 
+        /// <summary>How much more a metre past the line weighs than one before it, while coming onto it (0: the same).</summary>
+        public double WeightOver;
+
         /// <summary>The longest look ahead when coming onto the line (s).</summary>
-        public const double MaxEntryHorizonS = 12;
+        public const double MaxEntryHorizonS = 14;
 
         /// <summary>
         /// How far ahead to plan (s) from here. Coming onto the line, the wheels go far round and must be back in time: a
@@ -150,14 +153,29 @@ namespace AgOpenGPS
         /// seen too late - the tractor shot over the line, or went round in a circle. So the plan covers the dead time and
         /// that way back while off the line or turned away from it; on the line the driver's own setting (two angles
         /// cannot follow a curve much further). The way back alone was not enough: steered at 5-8 degrees a second and
-        /// turned 40 degrees away, it went from lock to lock over the line and never came to rest.
+        /// turned 40 degrees away, it went from lock to lock over the line and never came to rest. And coming steeply it
+        /// must see the whole turn onto the line (TurnS): at 5 km/h with a quarter of the angle lost on soft ground that
+        /// takes 8 s and more, begun too late it ran half a metre over.
         /// </summary>
-        public static double EntryHorizonS(double settingS, double deadTimeS, double rateDegS, double offLineM, double headingOffRad)
+        public static double EntryHorizonS(double settingS, double deadTimeS, double rateDegS, double offLineM, double headingOffRad, double turnS = 0)
         {
-            double need = 3 + Math.Max(0, deadTimeS) + WayBackTimes * 30 / Math.Max(5, rateDegS);
+            double need = Math.Max(3, turnS) + Math.Max(0, deadTimeS) + WayBackTimes * 30 / Math.Max(5, rateDegS);
             double share = EntryShare(offLineM, headingOffRad);
             return Math.Max(settingS, settingS + (Math.Min(MaxEntryHorizonS, need) - settingS) * share);
         }
+
+        /// <summary>How long turning onto the line takes from this heading, at the most the wheels turn it (s).</summary>
+        public static double TurnS(double headingOffRad, double speedMs, double wheelbaseM, double maxRightDeg, double maxLeftDeg)
+        {
+            double most = Math.Min(LateralLimitDeg(speedMs, wheelbaseM), headingOffRad < 0 ? maxRightDeg : maxLeftDeg);
+            return speedMs > 0.1 && most > 1 ? Math.Abs(headingOffRad) * wheelbaseM / Math.Tan(most * Math.PI / 180) / speedMs : 0;
+        }
+
+        /// <summary>
+        /// WeightOver here: full while coming onto the line, none on it. With a metre past the line weighing no more than one
+        /// before it, it paid from ten metres away to be there a moment sooner and to run half a metre over.
+        /// </summary>
+        public static double EntryWeightOver(double offLineM, double headingOffRad) => 20 * EntryShare(offLineM, headingOffRad);
 
         private const double WayBackTimes = 1.6;   // the wheels' way back from full lock, and room to straighten up after it
 
@@ -342,6 +360,7 @@ namespace AgOpenGPS
             double close = st.AnswerPerS > 0 ? 1 - Math.Exp(-st.AnswerPerS * dt) : 1;   // the share of the way still to go covered in a step
             double cost = WeightMove * ((u1 - st.LastDeg) * (u1 - st.LastDeg) + (u2 - u1) * (u2 - u1));
             int seg = Nearest(x, y);
+            double from = WeightOver > 0 ? Math.Sign(((x - segE[seg]) * segDn[seg] - (y - segN[seg]) * segDe[seg]) / segLen[seg]) : 0;
             // the heading's sine and cosine turned on step by step (the same as working them out each step, a fraction of
             // the cost); the turn a step only worked out again when the wheels' angle changed - mostly they hold it
             double sinH = Math.Sin(h), cosH = Math.Cos(h);
@@ -370,7 +389,7 @@ namespace AgOpenGPS
                 while (seg < segCount - 1 && Along(seg, x, y) > segLen[seg]) seg++;
                 double side = ((x - segE[seg]) * segDn[seg] - (y - segN[seg]) * segDe[seg]) / segLen[seg];
                 double psi = CPathAhead.Wrap(h - segHead[seg]);
-                cost += (side * side + WeightHeading * psi * psi) * dt;
+                cost += ((side * from < 0 ? 1 + WeightOver : 1) * side * side + WeightHeading * psi * psi) * dt;
                 if (cost > stopAbove) return cost;
             }
             return cost;

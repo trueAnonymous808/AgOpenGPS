@@ -177,7 +177,11 @@ namespace AgOpenGPS.Tests
                     {
                         if (mpcCold) mpc.ForgetWarmStart();
                         if (entryWeight)
-                            mpc.WeightHeading = CSteerMpc.EntryWeightHeading(side, CPathAhead.Wrap(h - Math.Atan2(ahead[1].easting - ahead[0].easting, ahead[1].northing - ahead[0].northing)));
+                        {
+                            double turned = CPathAhead.Wrap(h - Math.Atan2(ahead[1].easting - ahead[0].easting, ahead[1].northing - ahead[0].northing));
+                            mpc.WeightHeading = CSteerMpc.EntryWeightHeading(side, turned);
+                            mpc.WeightOver = CSteerMpc.EntryWeightOver(side, turned);
+                        }
                         int steps = (int)Math.Round(deadTimeS / mpc.StepS);
                         var pending = new double[steps];
                         for (int k = 0; k < steps; k++) pending[k] = AskedAt(t - deadTimeS + k * mpc.StepS);

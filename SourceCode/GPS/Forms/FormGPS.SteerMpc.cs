@@ -367,10 +367,15 @@ namespace AgOpenGPS
                 mpc.WeightMove = 3e-5 * Math.Pow(2, (Math.Max(1, Math.Min(10, ts.setMpc_Calm)) - 5) * 0.6);
                 mpc.HorizonS = Math.Max(2, Math.Min(5, ts.setMpc_HorizonS));
                 mpc.WeightHeading = CSteerMpc.PlainWeightHeading;
+                mpc.WeightOver = 0;
+                // (what the steering's limit is worth in turning: planned with more, a tight bend is begun too late)
+                double maxRight = WheelsToModel(vehicle.maxSteerAngle, bias), maxLeft = -WheelsToModel(-vehicle.maxSteerAngle, bias);
                 // (coming onto the line: as far ahead as this steering needs to bring the wheels back)
                 if (at.Known)
                 {
-                    mpc.HorizonS = CSteerMpc.EntryHorizonS(mpc.HorizonS, dead, PlanRateDegS(double.NaN), at.OffM, at.CourseOffRad);
+                    mpc.HorizonS = CSteerMpc.EntryHorizonS(mpc.HorizonS, dead, PlanRateDegS(double.NaN), at.OffM, at.CourseOffRad,
+                        CSteerMpc.TurnS(at.CourseOffRad, v, wheelbase, maxRight + bias, maxLeft - bias));
+                    mpc.WeightOver = CSteerMpc.EntryWeightOver(at.OffM, at.CourseOffRad);
                     mpc.WeightHeading = CSteerMpc.EntryWeightHeading(at.OffM, at.CourseOffRad);
                 }
 
@@ -386,9 +391,8 @@ namespace AgOpenGPS
                     WheelbaseM = wheelbase,
                     WheelDeg = WheelsToModel(wheels, bias),   // (what they are worth in turning)
                     MaxDeg = vehicle.maxSteerAngle,
-                    // (what the steering's limit is worth in turning: planned with more, a tight bend is begun too late)
-                    MaxRightDeg = WheelsToModel(vehicle.maxSteerAngle, bias),
-                    MaxLeftDeg = -WheelsToModel(-vehicle.maxSteerAngle, bias),
+                    MaxRightDeg = maxRight,
+                    MaxLeftDeg = maxLeft,
                     RateDegS = RateToModel(PlanRateDegS(double.NaN)),
                     RateRightDegS = RateToModel(PlanRateDegS(GearKnown ? gearMemory.RightDegS : steerDynamics.MaxRateRightDegS)),
                     RateLeftDegS = RateToModel(PlanRateDegS(GearKnown ? gearMemory.LeftDegS : steerDynamics.MaxRateLeftDegS)),

@@ -95,7 +95,8 @@ namespace AgOpenGPS.Tests
                     bool soft = motor.PlansMpc(off, off2);
                     double late = soft ? motor.DelayS + mpc.StepS : dead;
                     mpc.WeightMove = 3e-5 * Math.Pow(2, (4 - 5) * 0.6);
-                    mpc.HorizonS = CSteerMpc.EntryHorizonS(4.5, late, rate, off, off2);
+                    mpc.HorizonS = CSteerMpc.EntryHorizonS(4.5, late, rate, off, off2, CSteerMpc.TurnS(off2, v, L, Model(30) + bias, -Model(-30) - bias));
+                    mpc.WeightOver = CSteerMpc.EntryWeightOver(off, off2);
                     mpc.WeightHeading = CSteerMpc.EntryWeightHeading(off, off2);
                     double um = Wheels(mpc.Solve(new CSteerMpc.State
                     {
