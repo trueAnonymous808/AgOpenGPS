@@ -197,7 +197,7 @@ namespace AgOpenGPS
             integralTune.AddSample(pivotAxlePos.easting, pivotAxlePos.northing, offLineM, straightOnLine && held && PurePursuitSteers);
             acquireTune.AddSample(pivotAxlePos.easting, pivotAxlePos.northing, offLineM, onLine && PurePursuitSteers);
             // a turn with bad data in it or in the watch after it is not counted (the good-data rule)
-            uTurnTune.AddSample(pivotAxlePos.easting, pivotAxlePos.northing, offLineM, yt.isYouTurnTriggered, onLine, FixDataGood);
+            uTurnTune.AddSample(pivotAxlePos.easting, pivotAxlePos.northing, offLineM, yt.isYouTurnTriggered, onLine, FixDataGood, isBtnAutoSteerOn);
 
             // GPS guard, IMU fusion, fast Kp
             FeedSteerExtras(steering, straightOnLine);

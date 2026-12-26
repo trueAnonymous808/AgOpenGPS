@@ -62,7 +62,7 @@ namespace AgOpenGPS
             double want = Want(baseM, speedMs, deadTimeS, curvature, CurveGain, FloorGain, weave, MaxWeaveFactor);
             NoteSay(baseM, speedMs, deadTimeS, curvature);
 
-            if (double.IsNaN(last))
+            if (double.IsNaN(last) || t - lastT > 2)   // (after a pause: the one from before it belongs to another place)
             {
                 last = want;
                 lastT = t;

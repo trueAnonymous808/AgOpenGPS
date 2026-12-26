@@ -1343,8 +1343,9 @@ namespace AgOpenGPS
                 Properties.ToolSettings.Default.setAS_uTurnCompensation = 1;
 
                 Properties.VehicleSettings.Default.setIMU_invertRoll = false;
+                mf.ahrs.isRollInvert = false;
 
-                Properties.VehicleSettings.Default.setIMU_rollZero = 0;
+                mf.SetRollZero(0);   // the running one too: it would steer on, and be written back over the default
 
                 Properties.VehicleSettings.Default.setAS_minSteerSpeed = 0;
                 Properties.VehicleSettings.Default.setAS_maxSteerSpeed = 15;

@@ -222,6 +222,7 @@ namespace AgOpenGPS
                     {
                         yt.ResetYouTurn();
                     }
+                    else yt.DropTurnLeft();   // a turn started by hand
                 }
                 else
                 {

@@ -3665,6 +3665,38 @@ namespace AgOpenGPS
             }
         }
 
+        /// <summary>
+        /// Whether a turn can be gone on with where it was left: the tractor is still beside its place on the path, or further
+        /// on along it, and points along it. (Given up half way and driven back to the pass, the place on the path is far
+        /// away, and the wheels went to the stop for it.)
+        /// </summary>
+        public static bool StillOnTurn(IList<vec3> path, int progress, vec3 pivot)
+        {
+            double best = LostOnTurnM * LostOnTurnM;
+            bool found = false;
+            for (int i = Math.Max(0, progress - 5); i + 1 < path.Count; i++)
+            {
+                double de = path[i + 1].easting - path[i].easting, dn = path[i + 1].northing - path[i].northing;
+                double length2 = de * de + dn * dn;
+                if (length2 < 1e-9) continue;
+                double u = Math.Max(0, Math.Min(1, ((pivot.easting - path[i].easting) * de + (pivot.northing - path[i].northing) * dn) / length2));
+                double e = pivot.easting - path[i].easting - u * de, n = pivot.northing - path[i].northing - u * dn;
+                if (e * e + n * n > best) continue;
+                best = e * e + n * n;
+                found = Math.Cos(pivot.heading - Math.Atan2(de, dn)) > 0.5;   // (within 60 degrees)
+            }
+            return found;
+        }
+
+        public const double LostOnTurnM = 2.5;
+
+        /// <summary>AutoSteer comes on again in a turn that was left with it off: not one the tractor has gone away from.</summary>
+        public void DropTurnLeft()
+        {
+            if (!isYouTurnTriggered || StillOnTurn(ytList, maxProgressIndexReached, mf.pivotAxlePos)) return;
+            ResetYouTurn();
+        }
+
         public int onA;
 
         /// <summary>The point of the turn path the vehicle is at, while the turn is driven (either steering method).</summary>

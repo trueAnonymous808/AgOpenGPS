@@ -369,15 +369,16 @@ namespace AgOpenGPS
         /// <summary>
         /// One fix: inTurn while the U-turn is driven, onLine while autosteer holds the line after it. goodData false
         /// (the good-data rule, CFixDataGate) anywhere in the turn or in the watch after it: that turn is not counted.
+        /// Nor one with steered false in it (AutoSteer off, the driver turned): the compensation had no part in it.
         /// </summary>
-        public void AddSample(double east, double north, double offLineM, bool inTurn, bool onLine, bool goodData = true)
+        public void AddSample(double east, double north, double offLineM, bool inTurn, bool onLine, bool goodData = true, bool steered = true)
         {
             lock (sync)
             {
                 if (inTurn)
                 {
                     if (!turning) spoiled = false;   // a new turn
-                    if (!goodData) spoiled = true;
+                    if (!goodData || !steered) spoiled = true;
                     turning = true;
                     watching = false;
                     lastE = double.NaN;
