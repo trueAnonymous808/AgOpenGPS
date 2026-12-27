@@ -8276,4 +8276,10 @@ Laadi paneelilt Seadistus ja vasakult ülemisest menüüst.</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktor on joonest liiga kaugel. Sõitke kõigepealt joonele.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Automaatrool lülitus välja – rattad ei järgi: kontrolli roolimootorit ning rattanurga andurit ja selle kaablit</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Automaatrool lülitus välja – traktor pöörab teisiti, kui rattanurga andur näitab: kontrolli andurit ja selle kaablit</value>
+  </data>
 </root>

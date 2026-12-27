@@ -8279,4 +8279,10 @@ Copie de siguranță: {1}</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Tractorul este prea departe de linie. Intrați mai întâi pe linie.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Direcția automată dezactivată - roțile nu urmează comanda: verificați motorul de direcție și senzorul de unghi cu cablul lui</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Direcția automată dezactivată - tractorul virează altfel decât arată senzorul de unghi al roților: verificați senzorul și cablul</value>
+  </data>
 </root>

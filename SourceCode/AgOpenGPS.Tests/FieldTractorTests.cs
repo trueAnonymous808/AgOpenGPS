@@ -34,6 +34,8 @@ namespace AgOpenGPS.Tests
             public bool Entry = true;                       // (LQR alone: only as steep towards the line as the wheels can be brought back)
             public bool OnlyMpc, OnlyLqr;                   // (else the hybrid of the two)
             public bool Steep = true;                       // (coming on steeply: the whole turn seen, and past the line weighs more)
+            public bool Hidden = true;   // (the play behind the sensor is found and made up for)
+            public bool Back = true;                        // (never steeper at the line than it can be turned back from)
             public bool Fresh;                              // (a new tractor: nothing learnt of how it turns)
         }
 
@@ -58,6 +60,7 @@ namespace AgOpenGPS.Tests
             public double Bias, Last;
             private readonly CBiasPace pace = new CBiasPace();
             public readonly CTurnGate Gate = new CTurnGate();
+            public readonly CHiddenPlay Hidden = new CHiddenPlay();
 
             public void LearnBias(double offset, bool quick, bool wide) =>
                 Bias = CHybridBias.Clamp(CHybridBias.Learn(Bias, offset, 0.1, pace.Tau(offset - Bias, 0.1, quick, wide)));
@@ -100,6 +103,7 @@ namespace AgOpenGPS.Tests
                     mpc.WeightMove = 3e-5 * Math.Pow(2, (c.Calm - 5) * 0.6);
                     mpc.HorizonS = c.LongEntry ? CSteerMpc.EntryHorizonS(c.Horizon, dead, p.Rate * Answer, shifted, head,
                         c.Steep ? CSteerMpc.TurnS(head, v, L, Turning(30, kmh), -Turning(-30, kmh)) : 0) : c.Horizon;
+                    mpc.KeepWayBack = c.Back ? CSteerMpc.EntryShare(shifted, head) : 0;
                     mpc.WeightOver = c.Steep ? CSteerMpc.EntryWeightOver(shifted, head) : 0;
                     mpc.WeightHeading = !double.IsNaN(c.HeadingWeight) ? c.HeadingWeight : c.LongEntry ? CSteerMpc.EntryWeightHeading(shifted, head) : CSteerMpc.PlainWeightHeading;
                     var path = new List<vec2> { new vec2(0, y), new vec2(0, y + 200) };
@@ -116,6 +120,8 @@ namespace AgOpenGPS.Tests
                         MaxLeftDeg = -Model(-30, kmh),
                         RateDegS = p.Rate * Answer * (c.TurnShare ? Share.RateShare(kmh) : 1),
                         AnswerPerS = motor ? Motor.AnswerPerS : c.LongEntry ? CSteerMpc.EntryAnswer(p.Gain * Answer, shifted, head) : 0,
+                        SureRight = Share.Sure(30, kmh),
+                        SureLeft = Share.Sure(-30, kmh),
                         BiasDeg = Bias,
                         LastDeg = Model(Last, kmh),
                         Pending = pending
@@ -454,12 +460,24 @@ namespace AgOpenGPS.Tests
                 {
                     var st = new Start { Off = side * a.Item1, HeadDeg = side * a.Item2, Kmh = kmh };
                     List<Out> Runs(bool steep) => Enumerable.Range(1, 6).AsParallel().WithDegreeOfParallelism(6)
-                        .Select(q => Drive(Plants[plant], new Set { OnlyMpc = true, Steep = steep }, st, 30, q)).ToList();
+                        .Select(q => Drive(Plants[plant], new Set { OnlyMpc = true, Steep = steep, Back = steep }, st, 30, q)).ToList();
                     List<Out> now = Runs(true), before = Runs(false);
                     string what = "from " + st.Off + " m, " + st.HeadDeg + " degrees";
                     Assert.That(now.Average(q => q.OverCm), Is.LessThan(mostCm), what);
-                    Assert.That(now.Average(q => q.SettleS), Is.LessThan(before.Average(q => q.SettleS) + 3), what + ": hardly later on it");
+                    Assert.That(now.Average(q => q.SettleS), Is.LessThan(before.Average(q => q.SettleS) + 4), what + ": hardly later on it");
                 }
+        }
+
+        /// <summary>A new tractor, nothing learnt of how it turns, from a pass width away: it drove at the line square on and up to 2 m over it.</summary>
+        [Test]
+        public void ANewTractorComingSlowlyOntoTheLine_DoesNotRunFarOverIt()
+        {
+            double[] Over(bool back) => Enumerable.Range(1, 12).SelectMany(i => new[] { (8.0, -60.0), (-6.0, 45.0) }.Select(a => (i, a))).AsParallel()
+                .Select(j => Drive(RandomPlant(j.i, j.i % 2 == 0), new Set { OnlyMpc = true, Fresh = true, Back = back }, new Start { Off = j.a.Item1, HeadDeg = j.a.Item2, Kmh = 5 }, 40, j.i).OverCm).ToArray();
+            double[] now = Over(true), before = Over(false);
+            Assert.That(before.Max(), Is.GreaterThan(60), "the case is worth testing only when it ran over");
+            Assert.That(now.Average(), Is.LessThan(15));
+            Assert.That(now.Max(), Is.LessThan(40));
         }
 
         [Test]

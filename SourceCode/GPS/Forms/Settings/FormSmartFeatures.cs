@@ -427,7 +427,7 @@ namespace AgOpenGPS
             {
                 gearFigures.Text = Tr("Dead time") + ": " + d.DelayS.ToString("0.00") + " s   " +
                     Tr("Turning speed") + ": " + (double.IsNaN(d.MaxRateDegS) ? Tr("not reached") : d.MaxRateDegS.ToString("0") + " °/s") + "\n" +
-                    Tr("Play") + ": " + (double.IsNaN(d.BacklashDeg) ? "-" : d.BacklashDeg.ToString("0.0") + "°");
+                    Tr("Play") + ": " + (double.IsNaN(mf.SteerPlayDeg) ? "-" : mf.SteerPlayDeg.ToString("0.0") + "°");
                 var warn = new List<string>();
                 if (d.MuchPlay) warn.Add(Tr("Much play: check the steering joints and the WAS mounting"));
                 if (d.SlowAnswer) warn.Add(Tr("Slow answer: check the hydraulics or the motor"));

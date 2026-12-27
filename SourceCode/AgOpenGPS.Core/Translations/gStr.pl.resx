@@ -8277,4 +8277,10 @@ Kopia zapasowa: {1}</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Ciągnik jest za daleko od linii. Najpierw wjedź na linię.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autoprowadzenie wyłączone – koła nie reagują: sprawdź silnik kierowniczy oraz czujnik kąta kół z przewodem</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autoprowadzenie wyłączone – traktor skręca inaczej, niż wskazuje czujnik kąta kół: sprawdź czujnik i jego przewód</value>
+  </data>
 </root>

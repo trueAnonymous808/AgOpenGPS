@@ -127,7 +127,7 @@ namespace AgOpenGPS
         /// The turning speed MPC plans with (deg/s). Not measured yet: a slow one - planned too slow the tractor only comes on
         /// gently, planned too fast it shoots over the line. The simulator's wheels are quick.
         /// </summary>
-        private double PlanRateDegS(double sideDegS) => !TurnRateMeasured && !timerSim.Enabled ? UnknownRateDegS
+        private double PlanRateDegS(double sideDegS) => !TurnRateMeasured && !timerSim.Enabled ? GearKnown ? gearMemory.SupposedDegS(UnknownRateDegS) : UnknownRateDegS
             : double.IsNaN(sideDegS) ? SteerTurnRateDegS : Math.Max(5, Math.Min(60, sideDegS));
         public const double UnknownRateDegS = 10;
 
@@ -343,10 +343,8 @@ namespace AgOpenGPS
                 double wheelbase = ModelWheelbaseM;
                 // the part of the angle that is the side-hill compensation: added again by the guidance
                 double sideHill = ahrs.imuRoll != 88888 ? ahrs.imuRoll * -gyd.sideHillCompFactor : 0;
-                // the real wheel angle: the sensor's reading with its linearity
-                var vs = Properties.VehicleSettings.Default;
-                double reading = mc.actualSteerAngleDegrees;
-                double wheels = reading * CWasLinearity.Factor(reading, vs.setAS_WasLinMiddle, vs.setAS_WasLinBig) - sideHill;
+                // the real wheel angle: the sensor's reading with its linearity, and the play behind it
+                double wheels = StandingWheelsDeg() - sideHill;
 
                 LearnMpcBias(t, v, wheelbase, wheels);
                 double bias = mpcBiasDeg;
@@ -378,6 +376,9 @@ namespace AgOpenGPS
                     mpc.WeightOver = CSteerMpc.EntryWeightOver(at.OffM, at.CourseOffRad);
                     mpc.WeightHeading = CSteerMpc.EntryWeightHeading(at.OffM, at.CourseOffRad);
                 }
+                // (in a tight bend being off the path is no coming onto a line)
+                mpc.KeepWayBack = at.Known && Math.Abs(CAdaptiveLookAhead.TightestCurvature(pathAhead, v * 3 + 5)) < CSteerMpc.TightBend
+                    ? CSteerMpc.EntryShare(at.OffM, at.CourseOffRad) : 0;
 
                 bool fresh = t - mpcLastS > 1;
                 // (the hybrid's LQR keeps mpcLastS fresh every fix: MPC's own last solve tells whether its last answer is stale)
@@ -393,6 +394,8 @@ namespace AgOpenGPS
                     MaxDeg = vehicle.maxSteerAngle,
                     MaxRightDeg = maxRight,
                     MaxLeftDeg = maxLeft,
+                    SureRight = TurnShareUsed ? turnShare.Sure(vehicle.maxSteerAngle, avgSpeed) : 1,
+                    SureLeft = TurnShareUsed ? turnShare.Sure(-vehicle.maxSteerAngle, avgSpeed) : 1,
                     RateDegS = RateToModel(PlanRateDegS(double.NaN)),
                     RateRightDegS = RateToModel(PlanRateDegS(GearKnown ? gearMemory.RightDegS : steerDynamics.MaxRateRightDegS)),
                     RateLeftDegS = RateToModel(PlanRateDegS(GearKnown ? gearMemory.LeftDegS : steerDynamics.MaxRateLeftDegS)),

@@ -39,6 +39,7 @@ namespace AgOpenGPS
         public void ResetFixSmoothing()
         {
             fixSmoother.Reset();
+            fixGlitch.Reset();
             fixTrackHasPrev = false;
             fixTrackLastChangeT = double.NaN;
             FixDataGood = false;

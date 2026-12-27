@@ -17,7 +17,7 @@ namespace AgOpenGPS
         public const double BehindDeg = 4, MovingDegS = 1;   // the turning speed: the wheels so far behind, and moving
 
         private readonly List<double[]> s = new List<double[]>();   // t, asked, actual
-        private double lastT = -1e9;
+        private double lastT = -1e9, cameT = -1e9, cameDeg;
 
         public const int NewSamples = 50;
         private int fresh;
@@ -51,11 +51,10 @@ namespace AgOpenGPS
         /// </summary>
         public double AnswerPerS { get; private set; } = double.NaN;
         /// <summary>
-        /// The motor itself: its own dead time, in steps of the samples, and how firmly it goes for the angle still to go (1/s),
-        /// fitted together. DelayS above has a part of the easing in it; these two are the two apart, for a plan that reckons
-        /// with both. NaN: not enough seen.
+        /// The motor as the angles sent explain its movement best: nothing for so long (s), then so much of the angle still to
+        /// go each second. The two belong together: DelayS above has a part of the easing in it. NaN: not enough seen.
         /// </summary>
-        public int MotorDeadSteps { get; private set; }
+        public double MotorDeadS { get; private set; }
         public double MotorAnswerPerS { get; private set; } = double.NaN;
         public const double AnswerFromDeg = 2, AnswerToDeg = 5;   // above the play and the dead zone, below the motor's limit
         public int Moving { get; private set; }
@@ -73,7 +72,7 @@ namespace AgOpenGPS
         public void Reset()
         {
             s.Clear();
-            lastT = -1e9;
+            lastT = cameT = -1e9;
             fresh = 0;
             DelayS = MaxRateDegS = BacklashDeg = MaxRateRightDegS = MaxRateLeftDegS = RightMeasuredDegS = LeftMeasuredDegS = RightSeenDegS = LeftSeenDegS = AnswerPerS = MotorAnswerPerS = double.NaN;
             Moving = 0;
@@ -82,8 +81,28 @@ namespace AgOpenGPS
         public void AddSample(double t, double askedDeg, double actualDeg, bool steering)
         {
             if (!steering || double.IsNaN(askedDeg) || double.IsNaN(actualDeg)) return;
+            // A receiver slower than 10 Hz: the samples in between, or nothing here fits together and the steering is never
+            // measured. The asked angle stood since the fix before; the wheels went from one reading to the other.
+            double since = t - cameT, from = cameDeg;
+            cameT = t;
+            cameDeg = actualDeg;
+            if (since > StepS * 1.2 && since < StepS * 3.5)
+            {
+                if (lastT < t - since - StepS) lastT = t - since;
+                while (lastT + StepS <= t + 1e-6)
+                {
+                    lastT += StepS;
+                    Add(lastT, askedDeg, actualDeg + (from - actualDeg) * Math.Min(1, (t - lastT) / since));
+                }
+                return;
+            }
             if (t - lastT < StepS * 0.9) return;
             lastT = t;
+            Add(t, askedDeg, actualDeg);
+        }
+
+        private void Add(double t, double askedDeg, double actualDeg)
+        {
             s.Add(new[] { t, askedDeg, actualDeg });
             fresh++;
             if (s.Count > Capacity) s.RemoveAt(0);
@@ -100,6 +119,7 @@ namespace AgOpenGPS
             for (int i = 2; i < n; i++)
                 if (Joined(i, 2) && Math.Abs(s[i][1] - s[i - 2][1]) / (2 * StepS) > 0.5) Moving++;
             MotorAnswerPerS = double.NaN;
+            SeenSpeeds(n);
             if (Moving < MinMoving) return;
             FitMotor(n);
 
@@ -179,20 +199,6 @@ namespace AgOpenGPS
             answers.Sort();
             AnswerPerS = answers.Count >= 30 ? answers[answers.Count / 2] : double.NaN;
 
-            // the tenth fastest third of a second (a jump of the signal alone does not make ten)
-            var seenRight = new List<double>();
-            var seenLeft = new List<double>();
-            for (int i = 3; i < n; i++)
-            {
-                if (!Joined(i, 3)) continue;
-                double speed = (s[i][2] - s[i - 3][2]) / (3 * StepS);
-                if (Math.Abs(speed) > MovingDegS) (speed > 0 ? seenRight : seenLeft).Add(Math.Abs(speed));
-            }
-            seenRight.Sort();
-            seenLeft.Sort();
-            RightSeenDegS = seenRight.Count >= 10 ? seenRight[seenRight.Count - 10] : double.NaN;
-            LeftSeenDegS = seenLeft.Count >= 10 ? seenLeft[seenLeft.Count - 10] : double.NaN;
-
             // the play: moving, the wheels stay behind the asked angle by half of it in whichever direction they go - and by
             // the angle the motor needs to go that fast (a slow motor had 1-2 degrees of play that way). So for each direction
             // a line of the angle still to go over the wheels' speed, both with one slope: the play is what is left at speed 0.
@@ -206,33 +212,108 @@ namespace AgOpenGPS
             }
         }
 
-        private const double MotorMostUnexplained = 0.7, MotorWorthAStep = 0.97;
+        private void SeenSpeeds(int n)
+        {
+            // the tenth fastest third of a second (a jump of the signal alone does not make ten)
+            var seenRight = new List<double>();
+            var seenLeft = new List<double>();
+            for (int i = 3; i < n; i++)
+            {
+                if (!Joined(i, 3)) continue;
+                double speed = (s[i][2] - s[i - 3][2]) / (3 * StepS);
+                if (Math.Abs(speed) > MovingDegS) (speed > 0 ? seenRight : seenLeft).Add(Math.Abs(speed));
+            }
+            seenRight.Sort();
+            seenLeft.Sort();
+            RightSeenDegS = seenRight.Count >= 10 ? seenRight[seenRight.Count - 10] : double.NaN;
+            LeftSeenDegS = seenLeft.Count >= 10 ? seenLeft[seenLeft.Count - 10] : double.NaN;
+        }
 
-        // the wheels' next step against the angle still to go, asked k steps ago: the k that explains the movement best
+        // The motor's dead time, how firmly it goes for the angle still to go, and its top speed, all three at once: let run free
+        // from a reading for a second with the angles that were sent, it has to come to where the wheels were read. (Each tenth
+        // of a second by itself, and only within 5 degrees of the angle asked, a slow combine's 0.33 s came out as 0.02: with
+        // its steering at top speed all the way, the plan swung it 4 m off the line.)
+        private const int RunSteps = 10, RunParts = 2, MostDeadSteps = 7, MinRunSamples = 60;
+        private const double RunsFromDeg = 0.6, MostLeftShare = 0.5;
+        private static readonly double[] Answers = { 0.8, 1.2, 1.7, 2.3, 3, 4, 5.5, 8, 12 }, Speeds = { 5, 7, 9, 12, 16, 22, 30, 45 };
+        private const int Deads = MostDeadSteps * 2 + 1;   // half a step apart
+        private static readonly int[][] Tries =
+        {
+            new[] { 1, 0, 0 }, new[] { -1, 0, 0 }, new[] { 0, 1, 0 }, new[] { 0, -1, 0 },
+            new[] { 0, 0, 1 }, new[] { 0, 0, -1 }, new[] { 1, 1, 0 }, new[] { -1, -1, 0 }
+        };
+        private readonly List<int> runs = new List<int>();
+
         private void FitMotor(int n)
         {
-            // (swinging evenly, as rocking on rough ground makes them, the wheels answer an angle half a swing old as well as the
-            // right one: no more dead time than a steering has, and none added that explains next to nothing more)
-            double least = MotorMostUnexplained / MotorWorthAStep;
-            for (int k = 0; k <= 5; k++)
+            runs.Clear();
+            double all = 0;
+            for (int i = MostDeadSteps + 1; i + RunSteps < n; i += RunSteps)
             {
-                double xy = 0, xx = 0, yy = 0;
-                int count = 0;
-                for (int i = k; i + 1 < n; i++)
-                {
-                    if (!Joined(i + 1, k + 1)) continue;
-                    double gap = s[i - k][1] - s[i][2], move = s[i + 1][2] - s[i][2];
-                    if (Math.Abs(gap) < 0.6 || Math.Abs(gap) > AnswerToDeg) continue;   // the dead band; the motor's own limit
-                    xy += gap * move; xx += gap * gap; yy += move * move;
-                    count++;
-                }
-                if (count < 200 || yy < 1e-6) continue;
-                double share = xy / xx, miss = 1 - xy * xy / (xx * yy);
-                if (miss >= least * MotorWorthAStep || share <= 0.02) continue;
-                least = miss;
-                MotorDeadSteps = k;
-                MotorAnswerPerS = -Math.Log(1 - Math.Min(0.95, share)) / StepS;
+                if (!Joined(i + RunSteps, MostDeadSteps + 1 + RunSteps)) continue;
+                double far = 0;
+                for (int k = 0; k < RunSteps; k++) far = Math.Max(far, Math.Abs(s[i + k][1] - s[i][2]));
+                if (far < RunsFromDeg) continue;   // (the dead band)
+                runs.Add(i);
+                for (int k = 1; k <= RunSteps; k++) all += (s[i + k][2] - s[i][2]) * (s[i + k][2] - s[i][2]);
             }
+            if (runs.Count * RunSteps < MinRunSamples || all < 1e-6) return;
+
+            // downhill from two starts, a step of one figure at a time: some 40 tries instead of a thousand
+            double least = double.MaxValue;
+            int dead = 0, answer = 0;
+            foreach (int start in new[] { 3, 8 })
+            {
+                int d = start, a = 3, r = 3;
+                double here = Left(d, a, r);
+                for (bool better = true; better;)
+                {
+                    better = false;
+                    foreach (int[] go in Tries)
+                    {
+                        int d2 = d + go[0], a2 = a + go[1], r2 = r + go[2];
+                        if (d2 < 0 || d2 >= Deads || a2 < 0 || a2 >= Answers.Length || r2 < 0 || r2 >= Speeds.Length) continue;
+                        double there = Left(d2, a2, r2);
+                        if (there >= here * 0.999) continue;
+                        d = d2;
+                        a = a2;
+                        r = r2;
+                        here = there;
+                        better = true;
+                    }
+                }
+                if (here < least)
+                {
+                    least = here;
+                    dead = d;
+                    answer = a;
+                }
+            }
+            if (least > all * MostLeftShare) return;
+            MotorDeadS = dead * StepS / 2;
+            MotorAnswerPerS = Answers[answer];
+        }
+
+        // what the free runs of such a motor miss the readings by (deg², all of them together)
+        private double Left(int dead, int answer, int speed)
+        {
+            double h = StepS / RunParts, part = 1 - Math.Exp(-Answers[answer] * h), most = Speeds[speed] * h, left = 0;
+            foreach (int i in runs)
+            {
+                double w = s[i][2];
+                for (int k = 0; k < RunSteps; k++)
+                {
+                    for (int j = 0; j < RunParts; j++)
+                    {
+                        // (the angle of a sample is the one sent a step before it: it acted until then)
+                        int half = 2 * (i + k) + j - dead;
+                        w += Math.Max(-most, Math.Min(most, part * (s[(half >> 1) + 1][1] - w)));
+                    }
+                    double miss = w - s[i + k + 1][2];
+                    left += miss * miss;
+                }
+            }
+            return left;
         }
 
         // the play as seen with the asked angle k steps earlier, and how badly the lines fit (their mean square miss)
@@ -287,6 +368,17 @@ namespace AgOpenGPS
         /// <summary>The slower side, or the one side known (NaN: neither).</summary>
         public double SlowerDegS => double.IsNaN(RightDegS) ? LeftDegS : double.IsNaN(LeftDegS) ? RightDegS : Math.Min(RightDegS, LeftDegS);
 
+        /// <summary>The fastest either way since the program started, whether the wheels were at their limit or not (NaN: nothing seen).</summary>
+        public double SeenDegS { get; private set; } = double.NaN;
+
+        /// <summary>
+        /// What a steering whose speed was never measured is planned with (deg/s): a good deal faster than it was seen to be. The
+        /// angle asked of a steering taken for slow rises slowly, the wheels keep up with it, and so nothing is ever measured: a
+        /// quick motor was taken for a slow one for good. Faster than it is, the wheels fall behind and its speed is measured.
+        /// </summary>
+        public double SupposedDegS(double unknownDegS) => double.IsNaN(SeenDegS) ? unknownDegS : Math.Max(unknownDegS, Math.Min(60, SeenShare * SeenDegS));
+        public const double SeenShare = 1.5;
+
         /// <summary>From the vehicle's settings (0 or less: not measured yet).</summary>
         public void Load(double delayS, double rightDegS, double leftDegS, double answerPerS = 0)
         {
@@ -297,6 +389,7 @@ namespace AgOpenGPS
                 for (int i = 0; i < KeptWeight; i++) all.Add(v);
                 return v;
             }
+            SeenDegS = double.NaN;
             DelayS = Kept(delays, delayS, 1.5);
             RightDegS = Kept(rights, rightDegS, 100);
             LeftDegS = Kept(lefts, leftDegS, 100);
@@ -305,7 +398,10 @@ namespace AgOpenGPS
 
         public void Take(CSteerDynamics gear)
         {
-            if (gear == null || !gear.Ready) return;
+            if (gear == null) return;
+            foreach (double seen in new[] { gear.RightSeenDegS, gear.LeftSeenDegS })
+                if (!double.IsNaN(seen) && !(SeenDegS >= seen)) SeenDegS = seen;
+            if (!gear.Ready) return;
             DelayS = Middle(delays, gear.DelayS, double.NaN);
             // the angle asked is held to about the kept speed, so the wheels no longer fall behind it and nothing is
             // measured: a figure once too slow would stay for good. Seen faster, it is faster
@@ -366,7 +462,8 @@ namespace AgOpenGPS
         {
             if (gear == null || !(gear.MotorAnswerPerS > 0)) return;
             double part = Math.Max(NewShare, 1.0 / ++seen), answer = Math.Max(0.8, Math.Min(15, gear.MotorAnswerPerS));
-            DelayS += (gear.MotorDeadSteps * CSteerDynamics.StepS - DelayS) * part;
+            // (less the one step every plan adds: the angle worked out now acts until the next fix)
+            DelayS += (Math.Max(0, gear.MotorDeadS - CSteerDynamics.StepS) - DelayS) * part;
             AnswerPerS += (answer - AnswerPerS) * part;
         }
 

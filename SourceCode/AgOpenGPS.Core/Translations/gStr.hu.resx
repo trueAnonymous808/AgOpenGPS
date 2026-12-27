@@ -8282,4 +8282,10 @@ Biztonsági mentés: {1}</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>A traktor túl messze van a sortól. Előbb állj rá a sorra.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Az automata kormányzás kikapcsolt – a kerekek nem követik a parancsot: nézd meg a kormánymotort, a kormányszögmérőt és a kábelét</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Az automata kormányzás kikapcsolt – a traktor nem úgy fordul, ahogy a kormányszögmérő mutatja: nézd meg az érzékelőt és a kábelét</value>
+  </data>
 </root>

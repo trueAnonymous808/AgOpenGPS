@@ -8275,4 +8275,10 @@ Buluttan Yükle: açarken her zaman AgShare'deki en son sürümü indirir</value
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktör çizgiden çok uzakta. Önce çizgiye girin.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Otomatik direksiyon devreden çıktı - tekerlekler komuta uymuyor: direksiyon motorunu, tekerlek açı sensörünü ve kablosunu kontrol edin</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Otomatik direksiyon devreden çıktı - traktör, tekerlek açı sensörünün gösterdiğinden farklı dönüyor: sensörü ve kablosunu kontrol edin</value>
+  </data>
 </root>

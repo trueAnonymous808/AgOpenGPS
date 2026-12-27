@@ -8277,4 +8277,10 @@ Varmuuskopio: {1}</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktori on liian kaukana linjasta. Aja ensin linjalle.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Automaattiohjaus kytkeytyi pois – pyörät eivät seuraa: tarkista ohjausmoottori sekä kulma-anturi ja sen kaapeli</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Automaattiohjaus kytkeytyi pois – traktori kääntyy toisin kuin kulma-anturi näyttää: tarkista anturi ja sen kaapeli</value>
+  </data>
 </root>

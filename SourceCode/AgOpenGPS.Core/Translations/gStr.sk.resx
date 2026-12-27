@@ -8279,4 +8279,10 @@ POUŽÍVATE NA VLASTNÉ RIZIKO.</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktor je príliš ďaleko od línie. Najprv prejdite na líniu.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autopilot vypnutý - kolesá nereagujú: skontrolujte motor riadenia a snímač uhla kolies s káblom</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autopilot vypnutý - traktor zatáča inak, ako hovorí snímač uhla kolies: skontrolujte snímač a jeho kábel</value>
+  </data>
 </root>

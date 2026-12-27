@@ -8282,4 +8282,10 @@ Chargez-les depuis le panneau Config et le menu en haut à gauche.</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Le tracteur est trop loin de la ligne. Placez-vous d'abord sur la ligne.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autoguidage désactivé : les roues ne suivent pas : vérifiez le moteur de direction, et le capteur d’angle de roue avec son câble</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autoguidage désactivé : le tracteur ne tourne pas comme l’indique le capteur d’angle de roue : vérifiez le capteur et son câble</value>
+  </data>
 </root>

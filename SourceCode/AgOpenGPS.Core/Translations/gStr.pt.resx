@@ -8279,4 +8279,10 @@ Backup: {1}</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>O trator está demasiado longe da linha. Primeiro coloque-se sobre a linha.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Piloto automático desligado - as rodas não acompanham: verifique o motor de direção e o sensor de ângulo das rodas com o cabo</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Piloto automático desligado - o trator vira diferente do que indica o sensor de ângulo das rodas: verifique o sensor e o cabo</value>
+  </data>
 </root>

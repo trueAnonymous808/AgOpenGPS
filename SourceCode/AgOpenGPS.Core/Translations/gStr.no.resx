@@ -8277,4 +8277,10 @@ Skylasting: hent alltid siste versjon fra AgShare ved åpning</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktoren er for langt fra linjen. Kjør inn på linjen først.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autostyringen koblet ut - hjulene følger ikke: kontroller styremotoren og hjulvinkelsensoren med kabelen</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autostyringen koblet ut - traktoren svinger annerledes enn hjulvinkelsensoren viser: kontroller sensoren og kabelen</value>
+  </data>
 </root>

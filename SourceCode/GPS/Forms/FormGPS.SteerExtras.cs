@@ -380,7 +380,11 @@ namespace AgOpenGPS
             // what it shows is filed to the vehicle it ran with)
             if (examsProfile != profileNow && (examsProfile == null || !rtkBridge.Active))
             {
-                if (examsProfile != null) rtkBridge.ResetLearning();
+                if (examsProfile != null)
+                {
+                    rtkBridge.ResetLearning();
+                    rtkBridge.ForgetVehicle();
+                }
                 examsProfile = profileNow;
                 bridgeExams.Load(ExamFile());
                 exam = null;

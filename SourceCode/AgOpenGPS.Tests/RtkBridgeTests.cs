@@ -79,8 +79,8 @@ namespace AgOpenGPS.Tests
             for (; t < 60; t += Dt) bridge.Step(t, true, 4, 0, t * Speed, Speed, 0, double.NaN, 0, 3, out _, out _);
             for (; t < 200; t += Dt) bridge.Step(t, false, 2, 0, t * Speed, Speed, 0, double.NaN, 0, 3, out _, out _);
             Assert.That(bridge.Now, Is.EqualTo(CRtkBridge.Phase.Expired));
-            // DGPS without an IMU: 1 cm + 2.4 cm/s reaches 5 cm in under 2 s
-            Assert.That(bridge.LastBridgeS, Is.EqualTo(1.7).Within(0.3));
+            // the wheels' angle alone: by the outages played on the recordings of Dec 2026, 5 cm after a good second
+            Assert.That(bridge.LastBridgeS, Is.EqualTo(1.2).Within(0.3));
         }
 
         [Test]
@@ -145,7 +145,7 @@ namespace AgOpenGPS.Tests
         [Test]
         public void Setup_LosingTheLastHeadingSourceEndsTheBridge()
         {
-            var bridge = new CRtkBridge();
+            var bridge = new CRtkBridge { MaxErrorCm = 200 };
             double t = 0;
             for (; t < 30; t += Dt) bridge.Step(t, true, 4, 0, t * Speed, Speed, 0, double.NaN, 0, 3, out _, out _);
             for (double end = t + 5; t < end; t += Dt) bridge.Step(t, false, 5, 0, t * Speed, Speed, 0, double.NaN, 0, 3, out _, out _);

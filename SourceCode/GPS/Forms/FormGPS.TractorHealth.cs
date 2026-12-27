@@ -63,7 +63,7 @@ namespace AgOpenGPS
                 healthZeroSum = healthZeroS = 0;
                 healthPlayDeg = double.NaN;
             }
-            if (!double.IsNaN(steerDynamics.BacklashDeg)) healthPlayDeg = steerDynamics.BacklashDeg;
+            if (!double.IsNaN(SteerPlayDeg)) healthPlayDeg = SteerPlayDeg;
             var sensor = (vs.setAS_wasOffset, vs.setAS_countsPerDegree, vs.setAS_ackerman);
             if (!sensor.Equals(healthSensor))
             {

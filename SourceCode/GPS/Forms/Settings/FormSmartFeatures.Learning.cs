@@ -56,7 +56,7 @@ namespace AgOpenGPS
             string R(double v) => double.IsNaN(v) ? "-" : v.ToString("0");
             gearModel.Text = !d.Ready ? Tr("Measured while autosteer steers") + ": " + Math.Min(d.Moving, CSteerDynamics.MinMoving) + " / " + CSteerDynamics.MinMoving
                 : Tr("Dead time") + " " + d.DelayS.ToString("0.00") + " s, " + Tr("turning right") + " " + R(d.MaxRateRightDegS) + " °/s, " +
-                  Tr("left") + " " + R(d.MaxRateLeftDegS) + " °/s, " + Tr("Play") + " " + (double.IsNaN(d.BacklashDeg) ? "-" : d.BacklashDeg.ToString("0.0")) + "°";
+                  Tr("left") + " " + R(d.MaxRateLeftDegS) + " °/s, " + Tr("Play") + " " + (double.IsNaN(mf.SteerPlayDeg) ? "-" : mf.SteerPlayDeg.ToString("0.0")) + "°";
         }
     }
 }

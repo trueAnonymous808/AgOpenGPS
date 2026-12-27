@@ -8277,4 +8277,10 @@ teensy_loader_cli --mcu=TEENSY40 --port=COM3 firmware.hex</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Трактор занадто далеко від лінії. Спочатку виїдьте на лінію.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Автокерування вимкнено - колеса не слухаються: перевірте кермовий мотор і датчик кута коліс з кабелем</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Автокерування вимкнено - трактор повертає не так, як показує датчик кута коліс: перевірте датчик і його кабель</value>
+  </data>
 </root>

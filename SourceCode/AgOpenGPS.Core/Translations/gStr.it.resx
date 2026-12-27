@@ -8279,4 +8279,10 @@ Caricale dal pannello Config e dal menu in alto a sinistra.</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Il trattore è troppo lontano dalla linea. Portarsi prima sulla linea.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Guida automatica disinserita: le ruote non seguono: controlla il motore dello sterzo e il sensore angolo ruote con il suo cavo</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Guida automatica disinserita: il trattore curva diversamente da quanto indica il sensore angolo ruote: controlla sensore e cavo</value>
+  </data>
 </root>

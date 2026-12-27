@@ -11,6 +11,7 @@ namespace AgOpenGPS
         public readonly CRollTune rollTune = new CRollTune();
         private readonly List<double[]> rollHistory = new List<double[]>();   // t, roll as the IMU told it
         private double rollAnalyzedS = -1e9;
+        private readonly CRollLean rollLean = new CRollLean();
 
         /// <summary>The height factor of the roll compensation (1: the antenna height set).</summary>
         public double RollGain => Math.Max(0.5, Math.Min(1.5, Properties.VehicleSettings.Default.setAS_RollGain));
@@ -64,11 +65,18 @@ namespace AgOpenGPS
 
         /// <summary>
         /// The roll for the compensation now, put on time: a reading that arrives late is carried forward by how fast
-        /// it changes; one that arrives early is taken from a moment ago.
+        /// it changes; one that arrives early is taken from a moment ago. The learnt height factor is in it (CRollLean).
         /// </summary>
         public double CompensationRollDeg()
         {
-            double roll = ImuRollNowDeg(), t = secondsSinceStart;
+            double roll = ImuRollNowDeg();
+            rollLean.Step(secondsSinceStart, roll);
+            return rollLean.Compensated(RollOnTimeDeg(roll), RollGain);
+        }
+
+        private double RollOnTimeDeg(double roll)
+        {
+            double t = secondsSinceStart;
             if (rollHistory.Count == 0 || t - rollHistory[rollHistory.Count - 1][0] > 0.02) rollHistory.Add(new[] { t, roll });
             while (rollHistory.Count > 0 && t - rollHistory[0][0] > 2) rollHistory.RemoveAt(0);
 
@@ -80,16 +88,13 @@ namespace AgOpenGPS
             return roll + Math.Max(-3, Math.Min(3, rate * shift));
         }
 
-        /// <summary>The antenna height the compensation uses (the one set, times the learnt factor).</summary>
-        public double CompensationHeightM => vehicle.VehicleConfig.AntennaHeight * RollGain;
-
         /// <summary>
         /// The roll compensation for the fix now: how far to move it to the right of the heading (m). The position
         /// before it and the roll as told go to the roll tuner.
         /// </summary>
         public double RollCorrection(double headingRad)
         {
-            double corr = Math.Sin(glm.toRadians(CompensationRollDeg())) * -CompensationHeightM;
+            double corr = Math.Sin(glm.toRadians(CompensationRollDeg())) * -vehicle.VehicleConfig.AntennaHeight;
             if (timerSim.Enabled) return corr;   // nothing learnt in the simulator
             try
             {

@@ -134,9 +134,7 @@ namespace AgOpenGPS
                 double v = avgSpeed / 3.6;
                 double L = ModelWheelbaseM;
                 double sideHill = ahrs.imuRoll != 88888 ? ahrs.imuRoll * -gyd.sideHillCompFactor : 0;
-                var vs = Properties.VehicleSettings.Default;
-                double reading = mc.actualSteerAngleDegrees;
-                double wheels = reading * CWasLinearity.Factor(reading, vs.setAS_WasLinMiddle, vs.setAS_WasLinBig) - sideHill;
+                double wheels = StandingWheelsDeg() - sideHill;
                 LearnMpcBias(t, v, L, wheels);   // the same simple offset learning as MPC's
                 double bias = mpcBiasDeg;
                 StepBend(t, v, L, wheels);

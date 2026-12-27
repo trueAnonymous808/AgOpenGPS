@@ -63,6 +63,7 @@ namespace AgOpenGPS
             var vs = Properties.VehicleSettings.Default;
             gearMemory.Load(vs.setAS_GearDelayS, vs.setAS_GearRightDegS, vs.setAS_GearLeftDegS, vs.setAS_GearAnswerPerS);
             motorMemory.Load(vs.setAS_MotorDelayS, vs.setAS_MotorAnswerPerS);
+            hiddenPlay.Load(vs.setAS_HiddenPlayDeg);
         }
 
         private void KeepGear()
@@ -73,7 +74,8 @@ namespace AgOpenGPS
             var vs = Properties.VehicleSettings.Default;
             if (!CGearMemory.Moved(vs.setAS_GearDelayS, gearMemory.DelayS) && !CGearMemory.Moved(vs.setAS_GearRightDegS, gearMemory.RightDegS)
                 && !CGearMemory.Moved(vs.setAS_GearLeftDegS, gearMemory.LeftDegS) && !CGearMemory.Moved(vs.setAS_GearAnswerPerS, gearMemory.AnswerPerS)
-                && !motorMemory.Moved(vs.setAS_MotorDelayS, vs.setAS_MotorAnswerPerS)) return;
+                && !motorMemory.Moved(vs.setAS_MotorDelayS, vs.setAS_MotorAnswerPerS)
+                && Math.Abs(hiddenPlay.PlayDeg - vs.setAS_HiddenPlayDeg) < 0.15) return;
             double Kept(double v) => double.IsNaN(v) ? 0 : Math.Round(v, 2);
             vs.setAS_GearDelayS = Kept(gearMemory.DelayS);
             vs.setAS_GearRightDegS = Kept(gearMemory.RightDegS);
@@ -81,6 +83,7 @@ namespace AgOpenGPS
             vs.setAS_GearAnswerPerS = Kept(Math.Max(0, gearMemory.AnswerPerS));
             vs.setAS_MotorDelayS = Kept(motorMemory.DelayS);
             vs.setAS_MotorAnswerPerS = Kept(motorMemory.AnswerPerS);
+            vs.setAS_HiddenPlayDeg = Kept(hiddenPlay.PlayDeg);
             if (isEasyDriveMode) return;
             try { vs.Save(); }
             catch (Exception ex) { Log.EventWriter("Steering gear figures not saved: " + ex.Message); }

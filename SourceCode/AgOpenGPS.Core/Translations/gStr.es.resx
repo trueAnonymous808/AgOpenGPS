@@ -8277,4 +8277,10 @@ Carga en nube: descarga siempre lo último de AgShare al abrir</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>El tractor está demasiado lejos de la línea. Primero sitúese sobre la línea.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autoguiado desactivado: las ruedas no responden; revisa el motor de dirección y el sensor de ángulo de ruedas con su cable</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autoguiado desactivado: el tractor gira distinto de lo que indica el sensor de ángulo de ruedas; revisa el sensor y su cable</value>
+  </data>
 </root>

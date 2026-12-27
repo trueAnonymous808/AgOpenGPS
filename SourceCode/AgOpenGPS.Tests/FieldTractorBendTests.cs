@@ -97,6 +97,7 @@ namespace AgOpenGPS.Tests
                     mpc.WeightMove = 3e-5 * Math.Pow(2, (4 - 5) * 0.6);
                     mpc.HorizonS = CSteerMpc.EntryHorizonS(4.5, late, rate, off, off2, CSteerMpc.TurnS(off2, v, L, Model(30) + bias, -Model(-30) - bias));
                     mpc.WeightOver = CSteerMpc.EntryWeightOver(off, off2);
+                    mpc.KeepWayBack = Math.Abs(CAdaptiveLookAhead.TightestCurvature(path, v * 3 + 5)) < CSteerMpc.TightBend ? CSteerMpc.EntryShare(off, off2) : 0;
                     mpc.WeightHeading = CSteerMpc.EntryWeightHeading(off, off2);
                     double um = Wheels(mpc.Solve(new CSteerMpc.State
                     {

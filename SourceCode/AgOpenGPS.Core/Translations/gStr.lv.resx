@@ -8277,4 +8277,10 @@ Ielādēt: konfigurācijas panelī un augšējā kreisajā izvēlnē.</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktors ir pārāk tālu no līnijas. Vispirms uzbrauciet uz līnijas.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autostūrēšana atslēgta - riteņi neseko: pārbaudiet stūrēšanas motoru un riteņu leņķa sensoru ar tā kabeli</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autostūrēšana atslēgta - traktors griežas citādi, nekā rāda riteņu leņķa sensors: pārbaudiet sensoru un tā kabeli</value>
+  </data>
 </root>

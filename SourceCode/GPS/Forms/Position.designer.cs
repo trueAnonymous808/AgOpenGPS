@@ -188,11 +188,14 @@ namespace AgOpenGPS
 
             // the IMU started again on its own, or silent
             WatchImu();
+            // one message that cannot be true among good ones
+            DropFixGlitch();
 
             // RTK lost: the bridge carries the antenna position on from the last RTK position (dead reckoning)
             ApplyRtkBridge();
             // an RTK fix-quality step worked off smoothly; also sets FixDataGood for the rest of this fix
             ApplyFixSmoothing();
+            WatchWheels();
             // Detect re-initialization of heading
             if (!isFirstHeadingSet && hasBeenFirstHeadingSet)
             {
@@ -359,7 +362,7 @@ namespace AgOpenGPS
                                 if (ahrs.imuRoll != 88888)
                                 {
                                     //change for roll to the right is positive times -1
-                                    rollCorrectionDistance = Math.Tan(glm.toRadians(CompensationRollDeg())) * -CompensationHeightM;
+                                    rollCorrectionDistance = Math.Tan(glm.toRadians(CompensationRollDeg())) * -vehicle.VehicleConfig.AntennaHeight;
 
                                     // roll to left is positive  **** important!!
                                     // not any more - April 30, 2019 - roll to right is positive Now! Still Important
@@ -1071,7 +1074,8 @@ namespace AgOpenGPS
                 if (!isSteerInReverse)
                 {
                     if (isReverse) p_254.pgn[p_254.status] = 0;
-                }                
+                }
+                GuardWheels(p_254.pgn[p_254.status] == 1);
 
                 // the angle for the module: the steer angle sensor's linearity taken into account (1:1 when linear)
                 // and a little ahead while it changes, by the steering's dead time (when switched on)
@@ -1088,10 +1092,12 @@ namespace AgOpenGPS
                 // are added after it (the motor was driven into the stop on a full-lock headland turn)
                 double maxDeg = Math.Abs(vehicle.maxSteerAngle);
                 askedDeg = Math.Max(-maxDeg, Math.Min(maxDeg, askedDeg));
-                short aimSteerAngle = (short)Math.Max(short.MinValue, Math.Min(short.MaxValue, Math.Round(SteerSentDeg(askedDeg) * 100)));
-                steerAimDeg = aimSteerAngle * 0.01;   // what the wheels should reach, for the tuners on the next fix
+                // the sensor's angle at which the wheels stand as asked, behind play it does not see
+                double sensorDeg = Math.Max(-maxDeg, Math.Min(maxDeg, SteerHiddenPlay(askedDeg, steeringForward)));
+                short aimSteerAngle = (short)Math.Max(short.MinValue, Math.Min(short.MaxValue, Math.Round(SteerSentDeg(sensorDeg) * 100)));
+                steerAimDeg = aimSteerAngle * 0.01;   // what the sensor should reach, for the tuners on the next fix
                 // the play made up for: half of it ahead in the direction the angle moves
-                short sentSteerAngle = (short)Math.Max(short.MinValue, Math.Min(short.MaxValue, Math.Round(SteerSentDeg(Math.Max(-maxDeg, Math.Min(maxDeg, SteerPlay(askedDeg, steeringForward)))) * 100)));
+                short sentSteerAngle = (short)Math.Max(short.MinValue, Math.Min(short.MaxValue, Math.Round(SteerSentDeg(Math.Max(-maxDeg, Math.Min(maxDeg, SteerPlay(sensorDeg, steeringForward)))) * 100)));
 
                 // delay on dead zone. (Smaller the faster: how far a held angle error carries the tractor sideways
                 // grows with the square of the speed - the dead zone as set holds up to 10 km/h.)

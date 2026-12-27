@@ -8282,4 +8282,10 @@ Back-up: {1}</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>De trekker is te ver van de lijn. Rijd eerst naar de lijn.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>AutoSteer uitgeschakeld - de wielen volgen niet: controleer de stuurmotor, en de wielhoeksensor met zijn kabel</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>AutoSteer uitgeschakeld - de trekker draait anders dan de wielhoeksensor aangeeft: controleer de sensor en zijn kabel</value>
+  </data>
 </root>

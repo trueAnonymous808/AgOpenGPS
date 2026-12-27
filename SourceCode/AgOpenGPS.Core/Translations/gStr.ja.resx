@@ -8269,4 +8269,10 @@ PWM最大値で操舵速度を制限できます。</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>トラクターがラインから離れすぎています。先にラインに乗ってください。</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>自動操舵解除 - 車輪が追従しません：操舵モーター、舵角センサーとケーブルを確認</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>自動操舵解除 - 舵角センサーの値と違う旋回をしています：センサーとケーブルを確認</value>
+  </data>
 </root>

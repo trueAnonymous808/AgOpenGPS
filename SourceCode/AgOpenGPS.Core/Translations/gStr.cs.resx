@@ -8277,4 +8277,10 @@ Načtěte z panelu Nastavení a z nabídky vlevo nahoře.</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktor je příliš daleko od linie. Nejprve najeďte na linii.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Automatické řízení vypnuto - kola nereagují: zkontrolujte motor řízení a snímač úhlu kol s kabelem</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Automatické řízení vypnuto - traktor zatáčí jinak, než hlásí snímač úhlu kol: zkontrolujte snímač a jeho kabel</value>
+  </data>
 </root>

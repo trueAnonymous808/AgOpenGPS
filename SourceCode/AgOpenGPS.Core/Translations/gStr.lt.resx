@@ -8276,4 +8276,10 @@ Debesies įkėlimas: atidarant visada atsisiųsti naujausią versiją iš AgShar
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktorius per toli nuo linijos. Pirmiausia užvažiuokite ant linijos.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Automatinis vairavimas atjungtas – ratai neseka: patikrinkite vairavimo variklį ir rato kampo jutiklį su kabeliu</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Automatinis vairavimas atjungtas – traktorius sukasi ne taip, kaip rodo rato kampo jutiklis: patikrinkite jutiklį ir jo kabelį</value>
+  </data>
 </root>

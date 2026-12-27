@@ -8275,4 +8275,10 @@ PWM 최대값으로 조향 속도를 제한하세요.</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>트랙터가 라인에서 너무 멀리 있습니다. 먼저 라인으로 이동하세요.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>자동 조향이 꺼졌습니다 - 바퀴가 따라오지 않습니다: 조향 모터와 조향각 센서 및 케이블을 확인하세요</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>자동 조향이 꺼졌습니다 - 트랙터가 조향각 센서의 값과 다르게 회전합니다: 센서와 케이블을 확인하세요</value>
+  </data>
 </root>

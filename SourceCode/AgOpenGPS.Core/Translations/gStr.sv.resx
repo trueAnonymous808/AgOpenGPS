@@ -8279,4 +8279,10 @@ Molnladdning: hämta alltid senaste från AgShare vid öppning</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktorn är för långt från linjen. Kör in på linjen först.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autostyrningen urkopplad – hjulen följer inte: kontrollera styrmotorn samt styrvinkelgivaren och dess kabel</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autostyrningen urkopplad – traktorn svänger annorlunda än styrvinkelgivaren visar: kontrollera givaren och dess kabel</value>
+  </data>
 </root>

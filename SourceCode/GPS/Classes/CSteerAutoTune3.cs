@@ -14,9 +14,10 @@ namespace AgOpenGPS
         public const int RtkFix = 4;
         /// <summary>
         /// The receiver itself says RTK fix: corrections up to this old are good. (On the user's UM982 the position moved
-        /// no more at 400 refreshes of 8-12 s old corrections than between any two fixes, median 0.8 cm.)
+        /// no more at 400 refreshes of 8-12 s old corrections than between any two fixes, median 0.8 cm. New ones after 17 s
+        /// moved it by 0.5 cm, after 38 s by 1.9. At 15 s a short hole in the mobile network switched the steering off.)
         /// </summary>
-        public const double OldCorrectionS = 15;
+        public const double OldCorrectionS = 60;
 
         /// <summary>The fix is gone and the corrections were this late: it was the link, not the sky.</summary>
         public const double LateCorrectionS = 5;

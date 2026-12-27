@@ -8282,4 +8282,10 @@ Sicherung: {1}</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Der Traktor ist zu weit von der Spur entfernt. Fahren Sie zuerst auf die Spur.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autom. Lenkung ausgeschaltet - die Räder folgen nicht: Lenkmotor sowie Lenkwinkelsensor mit Kabel prüfen</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autom. Lenkung ausgeschaltet - der Traktor dreht anders, als der Lenkwinkelsensor meldet: Sensor und Kabel prüfen</value>
+  </data>
 </root>

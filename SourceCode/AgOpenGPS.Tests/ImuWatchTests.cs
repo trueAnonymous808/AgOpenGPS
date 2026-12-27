@@ -84,6 +84,28 @@ namespace AgOpenGPS.Tests
             Assert.That(d.Fix(0, 0, 8), Is.EqualTo(CImuWatch.State.Restarted));
         }
 
+        /// <summary>One wrong heading right after a silence: the one after it goes on from before, and nothing is lined up with the wrong one.</summary>
+        [Test]
+        public void OneWrongHeadingAfterASilence_IsNotBelieved()
+        {
+            var w = new CImuWatch();
+            double t = 0, n = 0;
+            for (; t < 5; t += 0.1, n += 0.3) w.Step(t, 50, -1, double.NaN, 0, n, 10.8, 2.5);
+            t += 1.2;
+            n += 3.6;
+            Assert.That(w.Step(t, 110, -1, double.NaN, 0, n, 10.8, 2.5), Is.EqualTo(CImuWatch.State.Ok), "the wheels could have turned it so far");
+            Assert.That(w.Step(t + 0.1, 51, -1, double.NaN, 0, n + 0.3, 10.8, 2.5), Is.EqualTo(CImuWatch.State.Ok));
+        }
+
+        [Test]
+        public void APlaceThatLeapt_IsNoWayDriven()
+        {
+            var w = new CImuWatch();
+            double t = 0, n = 0;
+            for (; t < 5; t += 0.1, n += 0.3) w.Step(t, 50, -1, double.NaN, 0, n, 10.8, 4);
+            Assert.That(w.Step(t + 0.7, 200, -1, double.NaN, 40, n, 10.8, 4), Is.EqualTo(CImuWatch.State.Restarted));
+        }
+
         [Test]
         public void AGapInTheFixes_IsNoRestart()
         {

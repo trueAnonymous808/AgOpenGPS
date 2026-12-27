@@ -8276,4 +8276,10 @@ Učitavanje iz oblaka: pri otvaranju uvek preuzima najnoviju verziju sa AgShare<
   <data name="UiS_2288" xml:space="preserve">
     <value>Трактор је предалеко од линије. Прво дођите на линију.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autopilot isključen – točkovi ne prate: proverite motor upravljanja i senzor ugla točkova s kablom</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autopilot isključen – traktor skreće drugačije nego što pokazuje senzor ugla točkova: proverite senzor i njegov kabl</value>
+  </data>
 </root>

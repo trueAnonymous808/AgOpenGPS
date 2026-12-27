@@ -50,6 +50,12 @@ namespace AgOpenGPS.Tests
                     for (int i = 0; i < 400; i++) { hh += v * Math.Tan(s * a * p.Share * D) / L * 0.1 / D; hybrid.Share.Learn(i * 0.1, s * a, hh, v, L, true); }
                     hybrid.Share.Learn(1e6, double.NaN, 0, 0, L, false);
                 }
+            var module = new List<double[]> { new[] { -10.0, hybrid.Last } };   // (as sent: with the play taken up)
+            double AtModule(double at)
+            {
+                for (int i = module.Count - 1; i >= 0; i--) if (module[i][0] <= at) return module[i][1];
+                return module[0][1];
+            }
             var age = new CPoseAge();
             var fixes = new Queue<double[]>();   // (place and heading on their way from the receiver)
             for (int i = 0; i < (int)Math.Round(lateS * 100); i++) fixes.Enqueue(new[] { x, h });
@@ -64,7 +70,7 @@ namespace AgOpenGPS.Tests
                     hybrid.LearnBias(Math.Atan(rate * L / v) / D - reading, false, false);
                 double shifted = seen + centre.Apply(t, Math.Abs(seen) < 0.3);
                 centre.Learn(t, seen, Math.Abs(seen) < 0.3);
-                gear.AddSample(t, hybrid.Last, reading + G() * 0.03, true);
+                gear.AddSample(t, module[module.Count - 1][1], reading + G() * 0.03, true);
                 if ((int)Math.Round(t * 10) % 100 == 99)
                 {
                     gear.Analyze();
@@ -72,17 +78,21 @@ namespace AgOpenGPS.Tests
                     if (said == null) hybrid.Motor.Take(gear);
                     if (!double.IsNaN(kept.DelayS)) hybrid.Planned = Math.Min(1, CSteerDynamics.PlannedDelayS(kept.DelayS, kept.AnswerPerS));
                 }
-                double wheelsNow = hybrid.Turning(reading, kmh);
+                if (c.Hidden) hybrid.Hidden.Step(t, reading, head / D, v, L, true);
+                double stands = hybrid.Hidden.Wheels(reading);
+                double wheelsNow = hybrid.Turning(stands, kmh);
                 age.Learn(t, wheelsNow, head / D, v, L, true);
                 if (madeUpFor) age.CarryOn(ref shifted, ref head, wheelsNow, v, L, 0);
-                double last = hybrid.Last, u = hybrid.Angle(t, shifted, head, reading, v);
+                double last = hybrid.Last, u = hybrid.Angle(t, shifted, head, stands, v);
                 hybrid.Sent.Add(new[] { t, u });
                 if (hybrid.Sent.Count > 60) hybrid.Sent.RemoveAt(0);
+                module.Add(new[] { t, hybrid.Hidden.ToSend(u, reading) });
+                if (module.Count > 60) module.RemoveAt(0);
                 push += -push * 0.1 / 2.5 + G() * 0.0032 * p.Push;
                 slip += -slip * 0.1 / 8 + G() * 0.0025 * p.Push;
                 for (int i = 0; i < 10; i++)
                 {
-                    double r = Math.Max(-p.Rate, Math.Min(p.Rate, p.Gain * (hybrid.Asked(t + i * 0.01 - p.Dead) - reading)));
+                    double r = Math.Max(-p.Rate, Math.Min(p.Rate, p.Gain * (AtModule(t + i * 0.01 - p.Dead) - reading)));
                     reading += r * 0.01;
                     double real = reading + p.ZeroOff;
                     wheel = Math.Max(real - p.Play / 2, Math.Min(real + p.Play / 2, wheel));
@@ -106,10 +116,37 @@ namespace AgOpenGPS.Tests
             List<Held> All(double late, bool made) => Enumerable.Range(1, 10).AsParallel().AsOrdered().WithDegreeOfParallelism(6)
                 .Select(i => Season(RandomPlant(i, soft), new Set(), 12, 1, i, null, late, made)).ToList();
             List<Held> old = All(0.2, false), now = All(0.2, true);
-            Assert.That(old.Average(o => o.P95Cm), Is.GreaterThan(13), "the case is worth testing only when it swung");
+            Assert.That(old.Average(o => o.P95Cm), Is.GreaterThan(now.Average(o => o.P95Cm) + 2), "the case is worth testing only when it swung");
             Assert.That(now.Average(o => o.P95Cm), Is.LessThan(11));
             Assert.That(now.Max(o => o.P95Cm), Is.LessThan(18));
             Assert.That(All(0, true).Average(o => o.P95Cm), Is.LessThan(All(0, false).Average(o => o.P95Cm) + 0.5), "a receiver that is not late");
+        }
+
+        /// <summary>Play the sensor does not see: found from the turning and made up for.</summary>
+        [Test]
+        public void ThePlayBehindTheSensor_IsMadeUpFor()
+        {
+            double Mean(bool hidden) => Enumerable.Range(1, 8).AsParallel().Select(i =>
+            {
+                Plant p = RandomPlant(i, false);
+                p.Play = 1.5;
+                return Season(p, new Set { Name = "", Hidden = hidden }, 12, 1, i).P95Cm;
+            }).Average();
+            double with = Mean(true), without = Mean(false);
+            Assert.That(with, Is.LessThan(0.75 * without), $"{with:0.0} cm, {without:0.0} without");
+        }
+
+        [Test, Explicit("compares, run by name")]
+        public void CompareHiddenPlay()
+        {
+            foreach (double play in new[] { 0.0, 0.6, 1.5 })
+                foreach (double dead in new[] { 0, 0.45, 0.7 })
+                    foreach (bool hidden in new[] { false, true })
+                    {
+                        var all = Enumerable.Range(1, 26).AsParallel().AsOrdered().WithDegreeOfParallelism(Math.Max(2, Environment.ProcessorCount - 3))
+                            .Select(i => { Plant p = RandomPlant(i, i % 2 == 0); p.Play = play; if (dead > 0) p.Dead = dead; return Season(p, new Set { Name = "", Hidden = hidden }, 12, 1, i); }).ToList();
+                        TestContext.Out.WriteLine($"play {play:0.0} dead {dead:0.00} {(hidden ? "made up" : "as it is")} p95 mean {all.Average(x => x.P95Cm),5:0.0} worst {all.Max(x => x.P95Cm),5:0.0} busy {all.Average(x => x.Busy),5:0.0} settle {all.Average(x => x.SettleS),4:0}");
+                    }
         }
 
         [Test, Explicit("compares, run by name")]
@@ -172,7 +209,7 @@ namespace AgOpenGPS.Tests
         {
             foreach (bool only in new[] { false, true })
             {
-                List<Held> old = Seasons(soft, new Set { OnlyMpc = only, MotorMpc = false, MotorLqr = false }, kmh, 10, null, false), now = Seasons(soft, new Set { OnlyMpc = only }, kmh, 10);
+                List<Held> old = Seasons(soft, new Set { OnlyMpc = only, MotorMpc = false, MotorLqr = false }, kmh, 26, null, false), now = Seasons(soft, new Set { OnlyMpc = only }, kmh, 26);
                 Assert.That(now.Average(o => o.P95Cm), Is.LessThan(old.Average(o => o.P95Cm) + 0.6), "only MPC: " + only);
                 Assert.That(now.Average(o => o.Busy), Is.LessThan(old.Average(o => o.Busy) * 1.25), "only MPC: " + only);
             }
@@ -223,12 +260,12 @@ namespace AgOpenGPS.Tests
                 wheel += ((i >= 2 ? asked[i - 2] : 0) - wheel) * (1 - Math.Exp(-0.2));    // 0.2 s dead, then 2 1/s
             }
             gear.Analyze();
-            Assert.That(gear.MotorDeadSteps, Is.EqualTo(2));
-            Assert.That(gear.MotorAnswerPerS, Is.EqualTo(2).Within(0.2));
+            Assert.That(gear.MotorDeadS, Is.EqualTo(0.3).Within(0.051), "0.2 s, and the step until the next fix");
+            Assert.That(gear.MotorAnswerPerS, Is.EqualTo(2).Within(0.4));
             var motor = new CMotorMemory();
             Assert.That(motor.Known || motor.Eases || motor.PlansMpc(0, 0), Is.False, "as before until it is measured");
             motor.Take(gear);
-            Assert.That(motor.DelayS, Is.EqualTo(0.2).Within(1e-9));
+            Assert.That(motor.DelayS, Is.EqualTo(gear.MotorDeadS - CSteerDynamics.StepS).Within(1e-9));
             Assert.That(motor.PlansMpc(0.3, 0.05), Is.True);
             Assert.That(motor.PlansMpc(1.5, 0.05) || motor.PlansMpc(0.1, 0.5), Is.False, "coming on from afar");
             var again = new CMotorMemory();

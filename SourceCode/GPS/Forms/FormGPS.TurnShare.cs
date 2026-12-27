@@ -76,10 +76,8 @@ namespace AgOpenGPS
         // the wheels as they stand, with the sensor's linearity, the side-hill part and the learnt middle taken into account
         private double WheelsStraightAt0()
         {
-            var vs = Properties.VehicleSettings.Default;
-            double reading = mc.actualSteerAngleDegrees;
             double sideHill = ahrs.imuRoll != 88888 ? ahrs.imuRoll * -gyd.sideHillCompFactor : 0;
-            return reading * CWasLinearity.Factor(reading, vs.setAS_WasLinMiddle, vs.setAS_WasLinBig) - sideHill + mpcBiasDeg;
+            return StandingWheelsDeg() - sideHill + mpcBiasDeg;
         }
 
         // ... as the turning they make

@@ -237,7 +237,7 @@ namespace AgOpenGPS
             }
             if (ahrs.imuRoll != 88888)
             {
-                rollCorrectionDistance = Math.Tan(glm.toRadians(CompensationRollDeg())) * -CompensationHeightM;
+                rollCorrectionDistance = Math.Tan(glm.toRadians(CompensationRollDeg())) * -vehicle.VehicleConfig.AntennaHeight;
                 e += Math.Cos(-gpsHeading) * rollCorrectionDistance;
                 n += Math.Sin(-gpsHeading) * rollCorrectionDistance;
             }

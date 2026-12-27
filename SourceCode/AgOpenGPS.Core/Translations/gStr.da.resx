@@ -8277,4 +8277,10 @@ Indlæs fra Konfig-panelet og menuen øverst til venstre.</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktoren er for langt fra linjen. Kør først ind på linjen.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autostyring frakoblet - hjulene følger ikke: tjek styremotoren og styrevinkelsensoren med dens kabel</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autostyring frakoblet - traktoren drejer anderledes, end styrevinkelsensoren viser: tjek sensoren og dens kabel</value>
+  </data>
 </root>

@@ -8277,4 +8277,10 @@ Učitajte ih iz Config panela i izbornika gore lijevo.</value>
   <data name="UiS_2288" xml:space="preserve">
     <value>Traktor je predaleko od linije. Prvo dođite na liniju.</value>
   </data>
+  <data name="UiS_2289" xml:space="preserve">
+    <value>Autopilot ISKLJUČEN - kotači ne slijede naredbu: provjerite motor upravljanja i senzor kuta kotača s kabelom</value>
+  </data>
+  <data name="UiS_2290" xml:space="preserve">
+    <value>Autopilot ISKLJUČEN - traktor skreće drukčije nego što pokazuje senzor kuta kotača: provjerite senzor i kabel</value>
+  </data>
 </root>
