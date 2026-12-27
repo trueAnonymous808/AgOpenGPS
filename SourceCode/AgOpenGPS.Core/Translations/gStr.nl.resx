@@ -8276,4 +8276,10 @@ Back-up: {1}</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>De automatische besturing stuurt nog. Neem het stuur over.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>De keerbeweging is niet gestart</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>De trekker is te ver van de lijn. Rijd eerst naar de lijn.</value>
+  </data>
 </root>

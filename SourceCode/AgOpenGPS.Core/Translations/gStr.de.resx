@@ -8276,4 +8276,10 @@ Sicherung: {1}</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Die Lenkautomatik lenkt noch. Übernehmen Sie das Lenkrad.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Das Wendemanöver wurde nicht gestartet</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Der Traktor ist zu weit von der Spur entfernt. Fahren Sie zuerst auf die Spur.</value>
+  </data>
 </root>

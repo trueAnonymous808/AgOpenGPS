@@ -8271,4 +8271,10 @@ Učitajte ih iz Config panela i izbornika gore lijevo.</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Autopilot još upravlja. Preuzmite volan.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Okret nije započet</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Traktor je predaleko od linije. Prvo dođite na liniju.</value>
+  </data>
 </root>

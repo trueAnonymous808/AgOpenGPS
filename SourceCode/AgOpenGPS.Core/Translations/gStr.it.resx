@@ -8273,4 +8273,10 @@ Caricale dal pannello Config e dal menu in alto a sinistra.</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>La guida automatica sta ancora sterzando. Riprendere il volante.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>L'inversione non è iniziata</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Il trattore è troppo lontano dalla linea. Portarsi prima sulla linea.</value>
+  </data>
 </root>

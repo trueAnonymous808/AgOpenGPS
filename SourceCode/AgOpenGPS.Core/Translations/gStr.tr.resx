@@ -8269,4 +8269,10 @@ Buluttan Yükle: açarken her zaman AgShare'deki en son sürümü indirir</value
   <data name="UiS_2286" xml:space="preserve">
     <value>Otomatik dümenleme hâlâ çalışıyor. Direksiyonu devralın.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>U dönüşü başlatılmadı</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Traktör çizgiden çok uzakta. Önce çizgiye girin.</value>
+  </data>
 </root>

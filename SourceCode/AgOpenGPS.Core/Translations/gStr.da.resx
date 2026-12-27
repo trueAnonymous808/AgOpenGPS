@@ -8271,4 +8271,10 @@ Indlæs fra Konfig-panelet og menuen øverst til venstre.</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Autostyringen styrer stadig. Tag over.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Vendingen blev ikke startet</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Traktoren er for langt fra linjen. Kør først ind på linjen.</value>
+  </data>
 </root>

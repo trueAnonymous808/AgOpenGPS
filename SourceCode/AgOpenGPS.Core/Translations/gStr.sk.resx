@@ -8273,4 +8273,10 @@ POUŽÍVATE NA VLASTNÉ RIZIKO.</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Autopilot stále riadi. Prevezmite riadenie.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Otočenie sa nezačalo</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Traktor je príliš ďaleko od línie. Najprv prejdite na líniu.</value>
+  </data>
 </root>

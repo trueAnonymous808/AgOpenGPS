@@ -8271,4 +8271,10 @@ teensy_loader_cli --mcu=TEENSY40 --port=COM3 firmware.hex</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Автопілот усе ще кермує. Візьміть керування.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Розворот не розпочато</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Трактор занадто далеко від лінії. Спочатку виїдьте на лінію.</value>
+  </data>
 </root>

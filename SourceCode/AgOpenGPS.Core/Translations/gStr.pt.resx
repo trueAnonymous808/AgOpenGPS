@@ -8273,4 +8273,10 @@ Backup: {1}</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>A direção automática ainda está a conduzir. Assuma o volante.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>A viragem não foi iniciada</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>O trator está demasiado longe da linha. Primeiro coloque-se sobre a linha.</value>
+  </data>
 </root>

@@ -8276,4 +8276,10 @@ Biztonsági mentés: {1}</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Az automata kormányzás még kormányoz. Vedd át a kormányt.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>A forduló nem indult el</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>A traktor túl messze van a sortól. Előbb állj rá a sorra.</value>
+  </data>
 </root>

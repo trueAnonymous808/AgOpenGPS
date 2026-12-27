@@ -8273,4 +8273,10 @@ Copie de siguranță: {1}</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Direcția automată încă virează. Preluați volanul.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Întoarcerea nu a început</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Tractorul este prea departe de linie. Intrați mai întâi pe linie.</value>
+  </data>
 </root>

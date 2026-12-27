@@ -8270,4 +8270,10 @@ Laadi paneelilt Seadistus ja vasakult ülemisest menüüst.</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Automaatrool juhib endiselt. Võta juhtimine üle.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Tagasipööret ei alustatud</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Traktor on joonest liiga kaugel. Sõitke kõigepealt joonele.</value>
+  </data>
 </root>

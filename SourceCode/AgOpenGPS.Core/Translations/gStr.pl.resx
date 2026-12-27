@@ -8271,4 +8271,10 @@ Kopia zapasowa: {1}</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Automatyczne prowadzenie nadal kieruje. Przejmij kierownicę.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Nawrót nie został rozpoczęty</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Ciągnik jest za daleko od linii. Najpierw wjedź na linię.</value>
+  </data>
 </root>

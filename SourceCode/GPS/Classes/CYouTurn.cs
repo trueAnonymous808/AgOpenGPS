@@ -3573,6 +3573,8 @@ namespace AgOpenGPS
         //build the points and path of youturn to be scaled and transformed
         public void BuildManualYouTurn(bool isTurnRight, bool isTurnButtonTriggered)
         {
+            // GUI marks the turn as triggered before it is built: one that is not begun is none
+            isYouTurnTriggered = false;
             // a manual turn is built as before: with the set skip, not the auto turn's extra fallback row, and
             // without the auto turn's preview (DrawPreview draws nothing, the countdown sees no unfit turn)
             rowSkipsWidth = CTurnFallback.RestoredSkip(rowSkipsWidth, FitSkipToRestore);
@@ -3605,6 +3607,17 @@ namespace AgOpenGPS
 
             //grab the vehicle widths and offsets
             double turnOffset = mf.tool.SwathWidth * rowSkipsWidth + (isTurnRight ? mf.tool.offset * 2.0 : -mf.tool.offset * 2.0);
+
+            double travel = isHeadingSameWay ? head : head + Math.PI;
+            double rightOfPass = (mf.pivotAxlePos.easting - rEastYT) * Math.Cos(travel) - (mf.pivotAxlePos.northing - rNorthYT) * Math.Sin(travel);
+            if (!MayBeginTurn(isTurnRight ? rightOfPass : -rightOfPass, turnOffset))
+            {
+                mf.TimedMessageBox(4000, AgLibrary.Localization.UiTranslator.TrText("The U-turn was not started"),
+                    AgLibrary.Localization.UiTranslator.TrText("The tractor is too far from the line. Drive onto the line first."));
+                Log.EventWriter("Manual U-turn not started: " + rightOfPass.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + " m beside the pass");
+                ResetCreatedYouTurn();   // (an automatic turn waiting is built again, with its own skip)
+                return;
+            }
 
             CDubins dubYouTurnPath = new CDubins();
             CDubins.turningRadius = youTurnRadius;
@@ -3689,6 +3702,40 @@ namespace AgOpenGPS
         }
 
         public const double LostOnTurnM = 2.5;
+
+        /// <summary>
+        /// Whether a turn by hand can begin this far beside the pass it leaves from (m, + towards the side turned to). Its
+        /// path starts on the pass: from farther off the way back beside it can be the nearer one, and the turn counted as
+        /// driven at once - the tractor steered along the next pass the other way than it stands.
+        /// </summary>
+        public static bool MayBeginTurn(double towardsTurnM, double turnOffsetM) =>
+            Math.Abs(towardsTurnM) <= LostOnTurnM && towardsTurnM < 0.4 * Math.Abs(turnOffsetM);
+
+        /// <summary>
+        /// Whether the tractor still points the way it came into the turn (rather than the way out of it).
+        /// </summary>
+        public static bool FacesWayIn(IList<vec3> path, double heading)
+        {
+            if (path == null || path.Count < 2) return true;
+            // the first points apart enough to tell the direction
+            for (int i = 1; i < path.Count; i++)
+            {
+                double de = path[i].easting - path[0].easting, dn = path[i].northing - path[0].northing;
+                if (de * de + dn * dn > 0.01) return Math.Sin(heading) * de + Math.Cos(heading) * dn >= 0;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// A turn given up by the driver while AutoSteer may go on: still facing the way it came, the tractor stays on its
+        /// pass; come round already, it goes on along the new one. (The way a pass is driven is not looked at again while
+        /// AutoSteer is on: with the other one kept, it steered for a point behind the tractor.)
+        /// </summary>
+        public void GiveUpTurn()
+        {
+            if (FacesWayIn(ytList, mf.pivotAxlePos.heading)) RestorePreTriggerState();
+            ResetYouTurn();
+        }
 
         /// <summary>AutoSteer comes on again in a turn that was left with it off: not one the tractor has gone away from.</summary>
         public void DropTurnLeft()

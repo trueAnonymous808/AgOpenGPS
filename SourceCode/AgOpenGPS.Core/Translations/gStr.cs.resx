@@ -8271,4 +8271,10 @@ Načtěte z panelu Nastavení a z nabídky vlevo nahoře.</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Autopilot stále řídí. Převezměte řízení.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Otočení nebylo zahájeno</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Traktor je příliš daleko od linie. Nejprve najeďte na linii.</value>
+  </data>
 </root>

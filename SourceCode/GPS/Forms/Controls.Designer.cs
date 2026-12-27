@@ -268,10 +268,8 @@ namespace AgOpenGPS
 
                 btnAutoYouTurn.Image = YouTurnButtonImage(false);
 
-                // If a turn was already triggered, restore the original path before resetting
-                yt.RestorePreTriggerState();
-
-                yt.ResetYouTurn();
+                // If a turn was already triggered, the pass the tractor faces along is the one it goes on with
+                yt.GiveUpTurn();
 
                 //new direction so reset where to put turn diagnostic
                 yt.ResetCreatedYouTurn();

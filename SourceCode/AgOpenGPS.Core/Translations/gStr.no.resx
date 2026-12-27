@@ -8271,4 +8271,10 @@ Skylasting: hent alltid siste versjon fra AgShare ved åpning</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Autostyringen styrer fortsatt. Ta over.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Vendingen ble ikke startet</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Traktoren er for langt fra linjen. Kjør inn på linjen først.</value>
+  </data>
 </root>

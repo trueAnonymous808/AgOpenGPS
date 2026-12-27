@@ -8271,4 +8271,10 @@ Ielādēt: konfigurācijas panelī un augšējā kreisajā izvēlnē.</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Automātiskā stūrēšana joprojām darbojas. Pārņemiet stūri.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Apgriešanās netika sākta</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Traktors ir pārāk tālu no līnijas. Vispirms uzbrauciet uz līnijas.</value>
+  </data>
 </root>

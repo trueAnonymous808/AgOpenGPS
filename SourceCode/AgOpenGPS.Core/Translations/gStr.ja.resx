@@ -8263,4 +8263,10 @@ PWM最大値で操舵速度を制限できます。</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>自動操舵がまだ動作しています。ハンドルを握ってください。</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Uターンは開始されませんでした</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>トラクターがラインから離れすぎています。先にラインに乗ってください。</value>
+  </data>
 </root>

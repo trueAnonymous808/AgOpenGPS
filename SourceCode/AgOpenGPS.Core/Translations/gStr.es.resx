@@ -8271,4 +8271,10 @@ Carga en nube: descarga siempre lo último de AgShare al abrir</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>La dirección automática sigue activa. Tome el volante.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>El giro no se ha iniciado</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>El tractor está demasiado lejos de la línea. Primero sitúese sobre la línea.</value>
+  </data>
 </root>

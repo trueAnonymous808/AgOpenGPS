@@ -8276,4 +8276,10 @@ Chargez-les depuis le panneau Config et le menu en haut à gauche.</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>L'autoguidage dirige toujours. Reprenez le volant.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Le demi-tour n'a pas commencé</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Le tracteur est trop loin de la ligne. Placez-vous d'abord sur la ligne.</value>
+  </data>
 </root>

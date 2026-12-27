@@ -8271,4 +8271,10 @@ teensy_loader_cli --mcu=TEENSY40 --port=COM3 firmware.hex</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>自动驾驶仍在转向，请接管方向盘。</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>掉头未开始</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>拖拉机离导航线太远。请先驶上导航线。</value>
+  </data>
 </root>

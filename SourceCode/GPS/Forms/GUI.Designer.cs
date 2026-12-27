@@ -1288,7 +1288,7 @@ namespace AgOpenGPS
                                 {
                                     if (yt.isYouTurnTriggered)
                                     {
-                                        yt.ResetYouTurn();
+                                        yt.GiveUpTurn();
                                     }
                                     else
                                     {
@@ -1309,7 +1309,7 @@ namespace AgOpenGPS
                                 {
                                     if (yt.isYouTurnTriggered)
                                     {
-                                        yt.ResetYouTurn();
+                                        yt.GiveUpTurn();
                                     }
                                     else
                                     {
@@ -1337,8 +1337,8 @@ namespace AgOpenGPS
                             {
                                 if (vehicle.functionSpeedLimit > avgSpeed)
                                 {
+                                    yt.GiveUpTurn();
                                     yt.BuildManualYouLateral(false);
-                                    yt.ResetYouTurn();
                                 }
                                 else
                                 {
@@ -1352,8 +1352,8 @@ namespace AgOpenGPS
                             {
                                 if (vehicle.functionSpeedLimit > avgSpeed)
                                 {
+                                    yt.GiveUpTurn();
                                     yt.BuildManualYouLateral(true);
-                                    yt.ResetYouTurn();
                                 }
                                 else
                                 {

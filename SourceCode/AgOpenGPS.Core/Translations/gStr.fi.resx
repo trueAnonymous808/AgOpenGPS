@@ -8271,4 +8271,10 @@ Varmuuskopio: {1}</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>Automaattiohjaus ohjaa yhä. Ota ohjaus.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>Päistekäännöstä ei aloitettu</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>Traktori on liian kaukana linjasta. Aja ensin linjalle.</value>
+  </data>
 </root>

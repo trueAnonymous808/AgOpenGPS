@@ -37,6 +37,57 @@ namespace AgOpenGPS.Tests
                 Assert.That(CYouTurn.StillOnTurn(path, i, new vec3(path[i + 4].easting + 0.7, path[i + 4].northing - 0.7, path[i + 4].heading + 0.4 + 2 * Math.PI)), Is.True, i.ToString());
         }
 
+        [TestCase(0, 6, true)]
+        [TestCase(2, 6, true)]
+        [TestCase(-2, 6, true)]
+        [TestCase(-6, 6, false)]
+        [TestCase(6, 6, false)]
+        [TestCase(2, 3, false)]     // a narrow tool: the way back is the nearer one
+        [TestCase(-2, 3, true)]
+        public void ATurnByHand_BeginsOnlyFromBesideItsPass(double towardsTurn, double turnOffset, bool begins) =>
+            Assert.That(CYouTurn.MayBeginTurn(towardsTurn, turnOffset), Is.EqualTo(begins));
+
+        // a turn to the right given up: (the turn's middle is at 90 degrees)
+        [TestCase(0, 3, true)]
+        [TestCase(80, 3, true)]
+        [TestCase(-20, 3, true)]
+        [TestCase(100, 4, false)]
+        [TestCase(180, 4, false)]
+        public void ATurnGivenUp_GoesOnAlongThePassTheTractorFaces(double headingDeg, int pass, bool sameWay)
+        {
+            const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            object Bare(Type t) => System.Runtime.Serialization.FormatterServices.GetUninitializedObject(t);
+            void Set(object o, string name, object value) => o.GetType().GetField(name, any).SetValue(o, value);
+            var mf = (FormGPS)Bare(typeof(FormGPS));
+            var line = (CABLine)Bare(typeof(CABLine));
+            var curve = (CABCurve)Bare(typeof(CABCurve));
+            var yt = (CYouTurn)Bare(typeof(CYouTurn));
+            Set(mf, "ABLine", line);
+            Set(mf, "curve", curve);
+            Set(mf, "yt", yt);
+            Set(mf, "trk", Bare(typeof(CTrack)));
+            Set(mf, "sounds", Bare(typeof(CSound)));
+            Set(mf, "p_239", new FormGPS.CPGN_EF());
+            Set(yt, "mf", mf);
+            ((CTrack)mf.trk).idx = -1;
+            line.howManyPathsAway = curve.howManyPathsAway = 3;
+            line.isHeadingSameWay = curve.isHeadingSameWay = true;
+            yt.rowSkipsWidth = 1;
+            yt.isTurnLeft = false;
+            yt.ytList = Turn();
+
+            yt.YouTurnTrigger();
+            Assert.That(line.howManyPathsAway, Is.EqualTo(4));
+            mf.pivotAxlePos = new vec3(0, 5, headingDeg * Math.PI / 180);
+            yt.GiveUpTurn();
+
+            Assert.That(yt.isYouTurnTriggered, Is.False);
+            Assert.That(line.howManyPathsAway, Is.EqualTo(pass));
+            Assert.That(curve.howManyPathsAway, Is.EqualTo(pass));
+            Assert.That(line.isHeadingSameWay, Is.EqualTo(sameWay), "the way it is driven is the tractor's");
+            Assert.That(curve.isHeadingSameWay, Is.EqualTo(sameWay));
+        }
+
         // four turns that end wide of the line, AutoSteer off in the middle of each one or not
         private static CUTurnTune Turns(bool takenOver)
         {

@@ -8273,4 +8273,10 @@ Backup: {}</value>
   <data name="UiS_2286" xml:space="preserve">
     <value>AutoSteer is still steering. Take over.</value>
   </data>
+  <data name="UiS_2287" xml:space="preserve">
+    <value>The U-turn was not started</value>
+  </data>
+  <data name="UiS_2288" xml:space="preserve">
+    <value>The tractor is too far from the line. Drive onto the line first.</value>
+  </data>
 </root>
