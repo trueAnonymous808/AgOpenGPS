@@ -23,13 +23,14 @@ namespace AgOpenGPS
         public vec2 leftPoint, rightPoint;
 
         public int numTriangles = 0;
-        private double lastPointS;
+        private double lastPointAtM;   // FormGPS.DrivenBySpeedM there
 
         /// <summary>
         /// Whether the implement cannot have worked its way from the one place to the other: the position jumped (a receiver
-        /// gone wrong, a base moved). dt: seconds between the two; after a silence as far as it can have driven is a way worked.
+        /// gone wrong, a base moved). drivenM: what the speed says it drove between the two; after a silence that is a way worked.
+        /// (By the time between them a minute's stand made 30 m a way worked, and a jump of 25 m was painted.)
         /// </summary>
-        public static bool Jumped(double distanceM, double dt, double speedKmh) => distanceM > Math.Max(JumpM, 2 * Math.Abs(speedKmh) / 3.6 * dt);
+        public static bool Jumped(double distanceM, double drivenM) => distanceM > Math.Max(JumpM, 2 * drivenM);
 
         public const double JumpM = 20;
         public int currentStartSectionNum, currentEndSectionNum;
@@ -79,7 +80,7 @@ namespace AgOpenGPS
 
                 //Right side of triangle
                 triangleList.Add(new vec3(rightPoint.easting, rightPoint.northing, 0));
-                lastPointS = mf.secondsSinceStart;
+                lastPointAtM = mf.DrivenBySpeedM;
 
                 mf.patchCounter++;
             }
@@ -112,9 +113,9 @@ namespace AgOpenGPS
             leftPoint = mf.section[currentStartSectionNum].leftPoint;
             rightPoint = mf.section[currentEndSectionNum].rightPoint;
 
-            double dt = mf.secondsSinceStart - lastPointS;
-            lastPointS = mf.secondsSinceStart;
-            if (triangleList.Count > 2 && Jumped(FromLastPoint(), dt, mf.avgSpeed))
+            double driven = mf.DrivenBySpeedM - lastPointAtM;
+            lastPointAtM = mf.DrivenBySpeedM;
+            if (triangleList.Count > 2 && Jumped(FromLastPoint(), driven))
             {
                 // nothing was worked in between: the strip ends where it was, a new one begins here
                 if (triangleList.Count > 4) StartNextPatch(j);

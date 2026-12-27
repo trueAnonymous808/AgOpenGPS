@@ -67,7 +67,7 @@ namespace AgOpenGPS
                 // the receiver is late: from where the tractor was then to where it is now, by the wheels
                 double course = againstLine.CourseOffRad, bend = curveMemory.At(pathAhead, v * poseAge.LateS / 2), heading0 = againstLine.CourseRad;
                 poseAge.CarryOn(ref off, ref course, TurningWheelsDeg(), v, ModelWheelbaseM, bend);
-                double aside2 = off - againstLine.OffM, along = v * poseAge.LateS;
+                double aside2 = off - againstLine.OffM, along = poseAge.AlongM(againstLine.CourseOffRad, course, v);
                 againstLine.East += aside2 * pn + along * pe;
                 againstLine.North += -aside2 * pe + along * pn;
                 againstLine.CourseRad = heading0 + course - againstLine.CourseOffRad + v * poseAge.LateS * bend;

@@ -37,6 +37,16 @@ namespace AgOpenGPS.Tests
                 Assert.That(CYouTurn.StillOnTurn(path, i, new vec3(path[i + 4].easting + 0.7, path[i + 4].northing - 0.7, path[i + 4].heading + 0.4 + 2 * Math.PI)), Is.True, i.ToString());
         }
 
+        /// <summary>Its path begins 4 m ahead: given up and taken up again before that, the turn was gone.</summary>
+        [Test]
+        public void ATurnNotReachedYet_IsGoneOnWith()
+        {
+            List<vec3> path = Turn();
+            Assert.That(CYouTurn.StillOnTurn(path, 0, new vec3(0.3, -4, 0.1)), Is.True);
+            Assert.That(CYouTurn.StillOnTurn(path, 0, new vec3(0, -20, 0)), Is.False);
+            Assert.That(CYouTurn.StillOnTurn(path, 0, new vec3(0, -4, Math.PI)), Is.False, "facing away");
+        }
+
         [TestCase(0, 6, true)]
         [TestCase(2, 6, true)]
         [TestCase(-2, 6, true)]
@@ -47,6 +57,22 @@ namespace AgOpenGPS.Tests
         public void ATurnByHand_BeginsOnlyFromBesideItsPass(double towardsTurn, double turnOffset, bool begins) =>
             Assert.That(CYouTurn.MayBeginTurn(towardsTurn, turnOffset), Is.EqualTo(begins));
 
+        /// <summary>Off and on again early in the turn: the lines went back to the pass it came from meanwhile.</summary>
+        [Test]
+        public void ATurnTakenUpAgain_EndsOnTheNextPass()
+        {
+            FormGPS mf = TurnBegun();
+            mf.pivotAxlePos = new vec3(0, 3, 0);
+            mf.ABLine.howManyPathsAway = mf.curve.howManyPathsAway = 3;
+            mf.ABLine.isHeadingSameWay = mf.curve.isHeadingSameWay = true;
+            mf.yt.DropTurnLeft();
+
+            Assert.That(mf.yt.isYouTurnTriggered, Is.True);
+            Assert.That(mf.ABLine.howManyPathsAway, Is.EqualTo(4));
+            Assert.That(mf.curve.howManyPathsAway, Is.EqualTo(4));
+            Assert.That(mf.ABLine.isHeadingSameWay || mf.curve.isHeadingSameWay, Is.False);
+        }
+
         // a turn to the right given up: (the turn's middle is at 90 degrees)
         [TestCase(0, 3, true)]
         [TestCase(80, 3, true)]
@@ -54,6 +80,24 @@ namespace AgOpenGPS.Tests
         [TestCase(100, 4, false)]
         [TestCase(180, 4, false)]
         public void ATurnGivenUp_GoesOnAlongThePassTheTractorFaces(double headingDeg, int pass, bool sameWay)
+        {
+            FormGPS mf = TurnBegun();
+            CYouTurn yt = mf.yt;
+            CABLine line = mf.ABLine;
+            CABCurve curve = mf.curve;
+            Assert.That(line.howManyPathsAway, Is.EqualTo(4));
+            mf.pivotAxlePos = new vec3(0, 5, headingDeg * Math.PI / 180);
+            yt.GiveUpTurn();
+
+            Assert.That(yt.isYouTurnTriggered, Is.False);
+            Assert.That(line.howManyPathsAway, Is.EqualTo(pass));
+            Assert.That(curve.howManyPathsAway, Is.EqualTo(pass));
+            Assert.That(line.isHeadingSameWay, Is.EqualTo(sameWay), "the way it is driven is the tractor's");
+            Assert.That(curve.isHeadingSameWay, Is.EqualTo(sameWay));
+        }
+
+        // from pass 3 to the right, driven the way of the line
+        private static FormGPS TurnBegun()
         {
             const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
             object Bare(Type t) => System.Runtime.Serialization.FormatterServices.GetUninitializedObject(t);
@@ -77,15 +121,7 @@ namespace AgOpenGPS.Tests
             yt.ytList = Turn();
 
             yt.YouTurnTrigger();
-            Assert.That(line.howManyPathsAway, Is.EqualTo(4));
-            mf.pivotAxlePos = new vec3(0, 5, headingDeg * Math.PI / 180);
-            yt.GiveUpTurn();
-
-            Assert.That(yt.isYouTurnTriggered, Is.False);
-            Assert.That(line.howManyPathsAway, Is.EqualTo(pass));
-            Assert.That(curve.howManyPathsAway, Is.EqualTo(pass));
-            Assert.That(line.isHeadingSameWay, Is.EqualTo(sameWay), "the way it is driven is the tractor's");
-            Assert.That(curve.isHeadingSameWay, Is.EqualTo(sameWay));
+            return mf;
         }
 
         // four turns that end wide of the line, AutoSteer off in the middle of each one or not

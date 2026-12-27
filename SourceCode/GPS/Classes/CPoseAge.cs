@@ -91,6 +91,10 @@ namespace AgOpenGPS
             courseRad = CPathAhead.Wrap(courseRad + turned);
         }
 
+        /// <summary>How far it came along the line in that time (m), its course against it between the two (rad).</summary>
+        public double AlongM(double courseFromRad, double courseToRad, double speedMs) =>
+            speedMs * LateS * Math.Cos(courseFromRad + CPathAhead.Wrap(courseToRad - courseFromRad) / 2);
+
         // what the wheels, that much earlier, leave unexplained of the turning
         private double Left(int i) => _xx[i] > 0 && _xy[i] > 0 ? _yy - _xy[i] * _xy[i] / _xx[i] : _yy;
 

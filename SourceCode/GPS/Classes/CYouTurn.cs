@@ -3403,7 +3403,28 @@ namespace AgOpenGPS
 
                 // the lines are already flipped to the new pass: the side stays (alternating skips may move it)
                 RememberTurnSide();
+
+                turnTrack = mf.trk.idx;
+                nextCurvePathsAway = mf.curve.howManyPathsAway;
+                nextABLinePathsAway = mf.ABLine.howManyPathsAway;
+                nextCurveHeadingSameWay = mf.curve.isHeadingSameWay;
+                nextABLineHeadingSameWay = mf.ABLine.isHeadingSameWay;
             }
+        }
+
+        // the pass the turn being driven leads to
+        private int turnTrack, nextCurvePathsAway, nextABLinePathsAway;
+        private bool nextCurveHeadingSameWay, nextABLineHeadingSameWay;
+
+        // With AutoSteer off the lines go by where the tractor is: taken up again early in the turn, that is still the pass
+        // it came from, and after the turn it was steered back to it.
+        private void AimForNextPass()
+        {
+            if (!isPathAdvancedForTurn || turnTrack != mf.trk.idx) return;
+            mf.curve.howManyPathsAway = nextCurvePathsAway;
+            mf.curve.isHeadingSameWay = nextCurveHeadingSameWay;
+            mf.ABLine.howManyPathsAway = nextABLinePathsAway;
+            mf.ABLine.isHeadingSameWay = nextABLineHeadingSameWay;
         }
 
         // Restores path state to before the trigger when user cancels a turn in progress
@@ -3687,13 +3708,16 @@ namespace AgOpenGPS
         {
             double best = LostOnTurnM * LostOnTurnM;
             bool found = false;
-            for (int i = Math.Max(0, progress - 5); i + 1 < path.Count; i++)
+            // (a turn by hand begins 4 m ahead of the tractor: not reached yet is on it too)
+            bool leadIn = progress < 5 && path.Count > 1;
+            for (int i = leadIn ? -1 : Math.Max(0, progress - 5); i + 1 < path.Count; i++)
             {
-                double de = path[i + 1].easting - path[i].easting, dn = path[i + 1].northing - path[i].northing;
+                vec3 from = i >= 0 ? path[i] : new vec3(path[0].easting - Math.Sin(path[0].heading) * TurnAheadM, path[0].northing - Math.Cos(path[0].heading) * TurnAheadM, path[0].heading);
+                double de = path[i + 1].easting - from.easting, dn = path[i + 1].northing - from.northing;
                 double length2 = de * de + dn * dn;
                 if (length2 < 1e-9) continue;
-                double u = Math.Max(0, Math.Min(1, ((pivot.easting - path[i].easting) * de + (pivot.northing - path[i].northing) * dn) / length2));
-                double e = pivot.easting - path[i].easting - u * de, n = pivot.northing - path[i].northing - u * dn;
+                double u = Math.Max(0, Math.Min(1, ((pivot.easting - from.easting) * de + (pivot.northing - from.northing) * dn) / length2));
+                double e = pivot.easting - from.easting - u * de, n = pivot.northing - from.northing - u * dn;
                 if (e * e + n * n > best) continue;
                 best = e * e + n * n;
                 found = Math.Cos(pivot.heading - Math.Atan2(de, dn)) > 0.5;   // (within 60 degrees)
@@ -3702,6 +3726,7 @@ namespace AgOpenGPS
         }
 
         public const double LostOnTurnM = 2.5;
+        private const double TurnAheadM = 4;
 
         /// <summary>
         /// Whether a turn by hand can begin this far beside the pass it leaves from (m, + towards the side turned to). Its
@@ -3740,8 +3765,9 @@ namespace AgOpenGPS
         /// <summary>AutoSteer comes on again in a turn that was left with it off: not one the tractor has gone away from.</summary>
         public void DropTurnLeft()
         {
-            if (!isYouTurnTriggered || StillOnTurn(ytList, maxProgressIndexReached, mf.pivotAxlePos)) return;
-            ResetYouTurn();
+            if (!isYouTurnTriggered) return;
+            if (StillOnTurn(ytList, maxProgressIndexReached, mf.pivotAxlePos)) AimForNextPass();
+            else ResetYouTurn();
         }
 
         public int onA;

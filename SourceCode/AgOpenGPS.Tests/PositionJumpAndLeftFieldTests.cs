@@ -62,9 +62,10 @@ namespace AgOpenGPS.Tests
         [Test]
         public void AWaySilentlyDrivenIsStillPainted()
         {
-            Assert.That(CPatches.Jumped(25, 0.1, 10), Is.True);
-            Assert.That(CPatches.Jumped(25, 8, 12), Is.False, "eight seconds without the receiver at 12 km/h");
-            Assert.That(CPatches.Jumped(1, 0.1, 10), Is.False);
+            Assert.That(CPatches.Jumped(25, 0.3), Is.True);
+            Assert.That(CPatches.Jumped(25, 1), Is.True, "after a minute's stand");
+            Assert.That(CPatches.Jumped(25, 8 * 12 / 3.6), Is.False, "eight seconds without the receiver at 12 km/h");
+            Assert.That(CPatches.Jumped(1, 0.3), Is.False);
         }
 
         [Test]
@@ -156,6 +157,7 @@ namespace AgOpenGPS.Tests
             CPoseAge age = Drive(0.4, 100);
             double off = 0.1, course = 0.05, was = off;
             age.CarryOn(ref off, ref course, 0, 3, 2.7, 0);
+            Assert.That(age.AlongM(Math.PI / 3, Math.PI / 3, 4), Is.EqualTo(2 * age.LateS).Within(1e-9), "coming at 60 degrees, half the way is along the line");
             Assert.That(off - was, Is.EqualTo(3 * Math.Sin(0.05) * age.LateS).Within(1e-9));
             Assert.That(course, Is.EqualTo(0.05).Within(1e-9));
             double bend = Math.Tan(8 * Math.PI / 180) / 2.7;

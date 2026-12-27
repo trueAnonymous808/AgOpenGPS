@@ -133,7 +133,10 @@ namespace AgOpenGPS
         public int minSteerSpeedTimer = 0;
         private readonly CNoLineWatch noLineWatch = new CNoLineWatch();
         private readonly CLeftField leftField = new CLeftField();
-        private double prevContourS;
+        private double prevContourAtM, drivenLastS;
+
+        /// <summary>The way driven since the program started, by the speed alone (m): a jump of the position is none.</summary>
+        public double DrivenBySpeedM { get; private set; }
 
         //public vec2 jumpFix = new vec2(0, 0);
         //public double jumpDistance = 0, jumpDistanceMax;
@@ -162,6 +165,8 @@ namespace AgOpenGPS
         public void UpdateFixPosition()
         {
             secondsSinceStart = SecondsSinceStartNow();   // this fix's own time
+            DrivenBySpeedM += Math.Abs(avgSpeed) / 3.6 * Math.Max(0, secondsSinceStart - drivenLastS);
+            drivenLastS = secondsSinceStart;
 
             //Measure the frequency of the GPS updates
             timeSliceOfLastFix = (double)(swFrame.ElapsedTicks) / (double)System.Diagnostics.Stopwatch.Frequency;
@@ -1690,7 +1695,7 @@ namespace AgOpenGPS
                 if (patchCounter != 0)
                 {
                     // the position jumped: no strip runs from there to here
-                    if (ct.isContourOn && CPatches.Jumped(glm.Distance(pivotAxlePos, prevContourPos), secondsSinceStart - prevContourS, avgSpeed))
+                    if (ct.isContourOn && CPatches.Jumped(glm.Distance(pivotAxlePos, prevContourPos), DrivenBySpeedM - prevContourAtM))
                         ct.StopContourLine();
 
                     //keep the line going, everything is on for recording path
@@ -1716,7 +1721,7 @@ namespace AgOpenGPS
             //save the north & east as previous
             prevContourPos.northing = pivotAxlePos.northing;
             prevContourPos.easting = pivotAxlePos.easting;
-            prevContourS = secondsSinceStart;
+            prevContourAtM = DrivenBySpeedM;
         }
 
         //add the points for section, contour line points, Area Calc feature

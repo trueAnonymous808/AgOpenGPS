@@ -323,6 +323,13 @@ namespace AgOpenGPS
             }
         }
 
+        // Append contour strips taken earlier (field close, background thread).
+        public void FileSaveContour(List<List<vec3>> strips)
+        {
+            if (strips.Count > 0)
+                ContourFiles.Append(GetFieldDir(true), strips);
+        }
+
         // Save boundaries.
         public void FileSaveBoundary()
         {

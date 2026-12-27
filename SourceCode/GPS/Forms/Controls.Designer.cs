@@ -814,10 +814,12 @@ namespace AgOpenGPS
             // either do not await this or run in async void handlers, where the exception would be lost or fatal.
             // the minute autosave appends the same pending lists to the same files: not while this runs
             isFieldCloseSaving = true;
-            // take the pending patches on the UI thread, the paint code still adds to the list
+            // take the pending patches and contours on the UI thread, the painting still adds to the lists
             var patchesToSave = new List<List<vec3>>(patchSaveList);
             patchSaveList.Clear();
-            bool sectionsSaved = false;
+            var contoursToSave = new List<List<vec3>>(contourSaveList);
+            contourSaveList.Clear();
+            bool sectionsSaved = false, contoursSaved = false;
             try
             {
                 await Task.Run(() =>
@@ -829,8 +831,9 @@ namespace AgOpenGPS
                     catch (Exception ex) { Log.EventWriter($"CRITICAL: Sections save failed: {ex}"); throw; }
                     sectionsSaved = true;
 
-                    try { FileSaveContour(); }
+                    try { FileSaveContour(contoursToSave); }
                     catch (Exception ex) { Log.EventWriter($"CRITICAL: Contour save failed: {ex}"); throw; }
+                    contoursSaved = true;
 
                     try { FileSaveTracks(); }
                     catch (Exception ex) { Log.EventWriter($"CRITICAL: Tracks save failed: {ex}"); throw; }
@@ -849,6 +852,7 @@ namespace AgOpenGPS
                 Log.EventWriter("Field save failed, field left open: " + ex);
                 // the field stays open: its unsaved patches go back for the next save
                 if (!sectionsSaved) patchSaveList.InsertRange(0, patchesToSave);
+                if (!contoursSaved) contourSaveList.InsertRange(0, contoursToSave);
                 TimedMessageBox(6000, "Field NOT saved", "Saving the field failed, so it was left open. Check disk space and try again.");
                 return;
             }
