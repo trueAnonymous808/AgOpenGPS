@@ -8283,4 +8283,34 @@ Kopia zapasowa: {1}</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autoprowadzenie wyłączone – traktor skręca inaczej, niż wskazuje czujnik kąta kół: sprawdź czujnik i jego przewód</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Ekran narzędzia</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Z połączenia korzysta inny terminal:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Czekanie na połączenie ISOBUS</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Ładowanie ekranu narzędzia</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Nie udało się załadować ekranu narzędzia</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Żadne narzędzie nie odpowiada</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Narzędzie nie pokazuje jeszcze żadnej strony</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Wyłączyć ekran narzędzia? Nie będzie wtedy można obsługiwać narzędzia z tego miejsca.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Narzędzie nie przyjmuje tego tekstu</value>
+  </data>
 </root>

@@ -8285,4 +8285,34 @@ Copie de siguranță: {1}</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Direcția automată dezactivată - tractorul virează altfel decât arată senzorul de unghi al roților: verificați senzorul și cablul</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Ecranul utilajului</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Oprire</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Alt terminal folosește conexiunea:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Se așteaptă conexiunea ISOBUS</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Se încarcă ecranul utilajului</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Ecranul utilajului nu a putut fi încărcat</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Niciun utilaj nu răspunde</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Utilajul nu afișează încă nicio pagină</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Opriți ecranul utilajului? Utilajul nu va mai putea fi comandat de aici.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Utilajul nu acceptă acest text</value>
+  </data>
 </root>

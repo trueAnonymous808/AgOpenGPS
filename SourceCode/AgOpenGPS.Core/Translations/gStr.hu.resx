@@ -8288,4 +8288,34 @@ Biztonsági mentés: {1}</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Az automata kormányzás kikapcsolt – a traktor nem úgy fordul, ahogy a kormányszögmérő mutatja: nézd meg az érzékelőt és a kábelét</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Munkagép képernyője</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Kikapcsolás</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Egy másik terminál használja a kapcsolatot:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Várakozás az ISOBUS kapcsolatra</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>A munkagép képernyőjének betöltése</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>A munkagép képernyőjét nem sikerült betölteni</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Egyik munkagép sem válaszol</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>A munkagép még nem mutat oldalt</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Kikapcsolod a munkagép képernyőjét? Utána a munkagépet innen nem lehet kezelni.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>A munkagép nem fogadja el ezt a szöveget</value>
+  </data>
 </root>

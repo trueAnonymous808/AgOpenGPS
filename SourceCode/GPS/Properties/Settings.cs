@@ -25,6 +25,8 @@ namespace AgOpenGPS.Properties
         public Point setWindow_buildTracksLocation = new Point(40, 40);
         public Point setWindow_formNudgeLocation = new Point(200, 200);
         public Size setWindow_formNudgeSize = new Size(200, 400);
+        public Point setWindow_implementScreenLocation = new Point(120, 80);
+        public Size setWindow_implementScreenSize = new Size(700, 600);
         public Size setWindow_abDrawSize = new Size(1022, 742);
         public Size setWindow_HeadlineSize = new Size(1022, 742);
         public Size setWindow_HeadAcheSize = new Size(1022, 742);
@@ -73,6 +75,7 @@ namespace AgOpenGPS.Properties
         public bool setFieldLearn_On = false;                  // learning on the field: repeating errors steered against in advance
         public bool setImplementKeep_On = false;               // a trailed implement kept on the line (the tractor runs beside it)
         public bool setSmart_SimplifiedV1 = false;             // the one-time switch-off of advanced smart features has run
+        public bool setIsobus_isImplementScreenOn = false;     // the implement's own screen (ISOBUS terminal): on from its button's first press
         public bool setDisplay_isSectionLinesOn = true;
         public bool setDisplay_isLineSmooth = false;
         public bool setDisplay_isTermsAccepted = false;

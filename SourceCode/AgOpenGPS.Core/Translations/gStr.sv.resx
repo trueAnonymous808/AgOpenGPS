@@ -8285,4 +8285,34 @@ Molnladdning: hämta alltid senaste från AgShare vid öppning</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autostyrningen urkopplad – traktorn svänger annorlunda än styrvinkelgivaren visar: kontrollera givaren och dess kabel</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Redskapets skärm</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Stäng av</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>En annan terminal använder anslutningen:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Väntar på ISOBUS-anslutningen</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Laddar redskapets skärm</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Redskapets skärm kunde inte laddas</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Inget redskap svarar</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Redskapet visar ingen sida ännu</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Stänga av redskapets skärm? Då kan redskapet inte manövreras härifrån.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Redskapet tar inte emot den här texten</value>
+  </data>
 </root>

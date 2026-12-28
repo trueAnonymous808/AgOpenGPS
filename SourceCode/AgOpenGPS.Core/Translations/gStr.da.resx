@@ -8283,4 +8283,34 @@ Indlæs fra Konfig-panelet og menuen øverst til venstre.</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autostyring frakoblet - traktoren drejer anderledes, end styrevinkelsensoren viser: tjek sensoren og dens kabel</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Redskabets skærm</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Slå fra</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>En anden terminal bruger forbindelsen:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Venter på ISOBUS-forbindelsen</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Indlæser redskabets skærm</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Redskabets skærm kunne ikke indlæses</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Intet redskab svarer</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Redskabet viser endnu ingen side</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Vil du slå redskabets skærm fra? Så kan redskabet ikke betjenes herfra.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Redskabet tager ikke imod denne tekst</value>
+  </data>
 </root>

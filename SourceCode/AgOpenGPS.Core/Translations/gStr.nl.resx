@@ -8288,4 +8288,34 @@ Back-up: {1}</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>AutoSteer uitgeschakeld - de trekker draait anders dan de wielhoeksensor aangeeft: controleer de sensor en zijn kabel</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Werktuigscherm</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Uitzetten</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Een andere terminal gebruikt de verbinding:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Wachten op de ISOBUS-verbinding</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Scherm van het werktuig laden</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Het scherm van het werktuig kon niet worden geladen</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Geen werktuig antwoordt</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Het werktuig toont nog geen pagina</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Het scherm van het werktuig uitzetten? Het werktuig kan dan niet meer van hieruit worden bediend.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Het werktuig neemt deze tekst niet aan</value>
+  </data>
 </root>

@@ -8275,4 +8275,34 @@ PWM最大値で操舵速度を制限できます。</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>自動操舵解除 - 舵角センサーの値と違う旋回をしています：センサーとケーブルを確認</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>作業機の画面</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>オフにする</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>別のターミナルが接続を使用しています：</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>ISOBUS接続待ち</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>作業機の画面を読み込み中</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>作業機の画面を読み込めませんでした</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>応答する作業機がありません</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>作業機はまだページを表示していません</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>作業機の画面をオフにしますか? オフにすると、ここから作業機を操作できなくなります。</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>作業機はこの文字を受け付けません</value>
+  </data>
 </root>

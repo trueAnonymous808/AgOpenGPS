@@ -25,6 +25,39 @@ namespace AgOpenGPS
             return bmp;
         }
 
+        /// <summary>The implement's own screen: a terminal with its page and two columns of keys. Red where it gives an alarm, grey where nothing is on it.</summary>
+        public static Bitmap ImplementScreen(bool on, bool alarm)
+        {
+            var bmp = new Bitmap(64, 64);
+            Color page = alarm ? Color.FromArgb(255, 214, 60) : on ? Color.FromArgb(245, 250, 245) : Color.FromArgb(168, 174, 184);
+            Color drawn = alarm ? Color.FromArgb(200, 30, 30) : on ? Color.FromArgb(46, 140, 66) : Color.FromArgb(112, 118, 128);
+            using (var g = Graphics.FromImage(bmp))
+            using (var body = new SolidBrush(Color.FromArgb(62, 72, 88)))
+            using (var edge = new Pen(Color.FromArgb(24, 30, 40), 1.5f))
+            using (var pageBrush = new SolidBrush(page))
+            using (var drawnBrush = new SolidBrush(drawn))
+            using (var line = new Pen(drawn, 3) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.FillRectangle(body, 3, 9, 58, 46);
+                g.DrawRectangle(edge, 3, 9, 58, 46);
+                g.FillRectangle(pageBrush, 7, 13, 34, 38);
+                for (int i = 0; i < 8; i++) g.FillRectangle(pageBrush, 44 + i / 4 * 8, 13 + i % 4 * 10, 6, 8);
+                if (alarm)
+                {
+                    g.DrawLine(line, 24, 20, 24, 34);
+                    g.FillEllipse(drawnBrush, 21.5f, 40, 5, 5);
+                }
+                else
+                {
+                    // a boom with its nozzles
+                    g.DrawLine(line, 11, 24, 37, 24);
+                    for (int i = 0; i < 4; i++) g.FillPolygon(drawnBrush, new[] { new PointF(12 + i * 8, 28), new PointF(9 + i * 8, 42), new PointF(15 + i * 8, 42) });
+                }
+            }
+            return bmp;
+        }
+
         // a four-point star: long points up, down, left and right, short ones between them
         private static PointF[] Star(float cx, float cy, float r)
         {

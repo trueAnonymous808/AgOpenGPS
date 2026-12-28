@@ -97,6 +97,21 @@ All UDP messages use the AgOpenGPS PGN format:
 
 See [PGN Protocol](pgn-protocol.md) for complete specification.
 
+### The implement's own screen
+
+The CAN adapter belongs to the ISOBUS task controller, a program of its own. The terminal in AgOpenGPS reaches the bus through
+it, over TCP on `127.0.0.1:2323`. Each message is a type (1 byte), a length (1 byte) and a body:
+
+| Type | Message | Body |
+|------|---------|------|
+| 1 | HELLO | From both sides, first of all: `AOWL`, version, role, name; the task controller's also names its buses |
+| 2 | FRAME | One CAN frame, either way |
+| 3 | HEARTBEAT | From both sides every 100 ms; without a word for one second the link is over |
+| 4 | STATUS | The state of the bus |
+| 5 | CLOSE | Why the link ends: 1 version, 2 busy (another terminal has it), 3 timeout, 4 protocol, 5 shutting down |
+
+A task controller that does not share its bus is asked once a second and nothing comes of it: the button stays away.
+
 ## Data Flow
 
 ### GPS Data Flow

@@ -8285,4 +8285,34 @@ Backup: {}</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>AutoSteer disengaged - the tractor turns otherwise than the wheel angle sensor says: check the sensor and its cable</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Implement screen</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Switch off</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Another terminal is using the connection:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Waiting for the ISOBUS connection</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Loading the implement's screen</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>The implement's screen could not be loaded</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>No implement answers</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>The implement shows no page yet</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Switch the implement's screen off? The implement can then not be operated from here.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>The implement does not take this text</value>
+  </data>
 </root>

@@ -8285,4 +8285,34 @@ teensy_loader_cli --mcu=TEENSY40 --port=COM3 firmware.hex</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Автоуправлението е ИЗКЛЮЧЕНО – тракторът завива различно от показанието на сензора за ъгъл: проверете сензора и кабела му</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Екран на инвентара</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Изключване</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Друг терминал използва връзката:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Изчакване на ISOBUS връзка</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Зареждане на екрана на инвентара</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Екранът на инвентара не можа да се зареди</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Никой инвентар не отговаря</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Инвентарът още не показва страница</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Да се изключи ли екранът на инвентара? След това инвентарът не може да се управлява оттук.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Инвентарът не приема този текст</value>
+  </data>
 </root>

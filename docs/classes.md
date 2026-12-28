@@ -429,6 +429,34 @@ private int lastTotalDistance;
 - `SetTotalDistance(int)` - Send total distance
 - `DeserializeHeartbeat(byte[])` - Parse ISOBUS heartbeat
 - `IsAlive()` - Check if ISOBUS connected (1s timeout)
+- `IsHeard` - The task controller's heartbeat came within the last second
+
+---
+
+## The implement's own screen (ISOBUS terminal)
+
+**Files:** `Protocols/ISOBUS/Terminal/`, `Forms/FormImplementScreen.cs`, `Forms/FormGPS.ImplementScreen.cs`
+
+**Purpose:** Shows the pages that an ISOBUS implement brings along (ISO 11783-6, virtual terminal), and works its keys and
+fields, as a factory terminal in the cab does.
+
+| Class | What it does |
+|-------|--------------|
+| `IsoShim` | P/Invoke of `isoshim.dll`, the native library that speaks ISO 11783-6 (SharpIsoTerm, MIT; see `isoshim-license.txt`) |
+| `IsobusTerminal` | Runs the library on a thread of its own: messages in and out, keys (a held one is repeated), entered values |
+| `BusLink` | The link to the program that owns the CAN adapter (see [Architecture](architecture.md#the-implements-own-screen)) |
+| `TerminalPages` | Keeps the pages that implements have stored, in `IsobusPages` beside the fields |
+| `TerminalPainter`, `TerminalView` | Paint the page and its keys off the UI thread, and take the finger |
+| `ImplementScreen` | All of the above without a window: page, open field, implements, alarms, beeps. Runs on when the window is closed |
+| `FormImplementScreen` | The window |
+
+The button on the left bar is there while the task controller shares its bus. The terminal joins the bus when the button is
+pressed for the first time, and from then on by itself (`setIsobus_isImplementScreenOn`), until "Switch off" in the window.
+The window comes up by itself for a new alarm of the implement, and goes with it if nobody has touched it.
+
+A key that is down is always ended: when the finger leaves it, when it goes from the page, when another implement is shown,
+when the window has not confirmed it for 0.6 s, and after a break of the link also if it was let go just before it. What ends
+it is the frame that pressed it with another state, so that it goes to the same implement, whatever is shown by then.
 
 ---
 

@@ -8282,4 +8282,34 @@ Laadi paneelilt Seadistus ja vasakult ülemisest menüüst.</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Automaatrool lülitus välja – traktor pöörab teisiti, kui rattanurga andur näitab: kontrolli andurit ja selle kaablit</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Masina ekraan</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Lülita välja</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Ühendust kasutab teine terminal:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Ootan ISOBUS-ühendust</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Masina ekraani laadimine</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Masina ekraani ei õnnestunud laadida</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Ükski masin ei vasta</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Masin ei näita veel ühtegi lehte</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Kas lülitada masina ekraan välja? Siis ei saa masinat enam siit juhtida.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Masin ei võta seda teksti vastu</value>
+  </data>
 </root>

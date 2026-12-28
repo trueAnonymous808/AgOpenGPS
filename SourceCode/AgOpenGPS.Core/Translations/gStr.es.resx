@@ -8283,4 +8283,34 @@ Carga en nube: descarga siempre lo último de AgShare al abrir</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autoguiado desactivado: el tractor gira distinto de lo que indica el sensor de ángulo de ruedas; revisa el sensor y su cable</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Pantalla del apero</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Otro terminal está usando la conexión:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Esperando la conexión ISOBUS</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Cargando la pantalla del apero</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>No se pudo cargar la pantalla del apero</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Ningún apero responde</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>El apero aún no muestra ninguna página</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>¿Apagar la pantalla del apero? Entonces no se podrá manejar el apero desde aquí.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>El apero no acepta este texto</value>
+  </data>
 </root>

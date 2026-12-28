@@ -8283,4 +8283,34 @@ Ielādēt: konfigurācijas panelī un augšējā kreisajā izvēlnē.</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autostūrēšana atslēgta - traktors griežas citādi, nekā rāda riteņu leņķa sensors: pārbaudiet sensoru un tā kabeli</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Agregāta ekrāns</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Izslēgt</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Savienojumu izmanto cits terminālis:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Gaida ISOBUS savienojumu</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Ielādē agregāta ekrānu</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Agregāta ekrānu neizdevās ielādēt</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Neviens agregāts neatbild</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Agregāts vēl nerāda nevienu lapu</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Vai izslēgt agregāta ekrānu? Tad agregātu no šejienes vairs nevarēs vadīt.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Agregāts nepieņem šo tekstu</value>
+  </data>
 </root>

@@ -8283,4 +8283,34 @@ Skylasting: hent alltid siste versjon fra AgShare ved åpning</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autostyringen koblet ut - traktoren svinger annerledes enn hjulvinkelsensoren viser: kontroller sensoren og kabelen</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Redskapsskjerm</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Slå av</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>En annen terminal bruker tilkoblingen:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Venter på ISOBUS-tilkoblingen</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Laster redskapets skjerm</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Redskapets skjerm kunne ikke lastes</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Ingen redskap svarer</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Redskapet viser ingen side ennå</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Slå av redskapets skjerm? Da kan redskapet ikke betjenes herfra.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Redskapet godtar ikke denne teksten</value>
+  </data>
 </root>

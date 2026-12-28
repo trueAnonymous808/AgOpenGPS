@@ -8288,4 +8288,34 @@ Chargez-les depuis le panneau Config et le menu en haut à gauche.</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autoguidage désactivé : le tracteur ne tourne pas comme l’indique le capteur d’angle de roue : vérifiez le capteur et son câble</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Écran de l'outil</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Un autre terminal utilise la connexion :</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>En attente de la connexion ISOBUS</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Chargement de l'écran de l'outil</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Impossible de charger l'écran de l'outil</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Aucun outil ne répond</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>L'outil n'affiche pas encore de page</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Désactiver l'écran de l'outil ? L'outil ne pourra alors plus être commandé d'ici.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>L'outil n'accepte pas ce texte</value>
+  </data>
 </root>

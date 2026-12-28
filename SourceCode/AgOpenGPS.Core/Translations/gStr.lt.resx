@@ -8282,4 +8282,34 @@ Debesies įkėlimas: atidarant visada atsisiųsti naujausią versiją iš AgShar
   <data name="UiS_2290" xml:space="preserve">
     <value>Automatinis vairavimas atjungtas – traktorius sukasi ne taip, kaip rodo rato kampo jutiklis: patikrinkite jutiklį ir jo kabelį</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Padargo ekranas</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Išjungti</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Ryšį naudoja kitas terminalas:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Laukiama ISOBUS ryšio</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Įkeliamas padargo ekranas</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Nepavyko įkelti padargo ekrano</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Neatsiliepia joks padargas</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Padargas dar nerodo jokio puslapio</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Išjungti padargo ekraną? Tada padargo iš čia valdyti nebebus galima.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Padargas nepriima šio teksto</value>
+  </data>
 </root>

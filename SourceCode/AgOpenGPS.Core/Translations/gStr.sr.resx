@@ -8282,4 +8282,34 @@ Učitavanje iz oblaka: pri otvaranju uvek preuzima najnoviju verziju sa AgShare<
   <data name="UiS_2290" xml:space="preserve">
     <value>Autopilot isključen – traktor skreće drugačije nego što pokazuje senzor ugla točkova: proverite senzor i njegov kabl</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Ekran priključka</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Isključi</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Drugi terminal koristi vezu:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Čekanje ISOBUS veze</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Učitavanje ekrana priključka</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Ekran priključka nije mogao da se učita</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Nijedan priključak ne odgovara</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Priključak još ne prikazuje nijednu stranicu</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Isključiti ekran priključka? Priključkom tada neće moći da se upravlja odavde.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Priključak ne prihvata ovaj tekst</value>
+  </data>
 </root>

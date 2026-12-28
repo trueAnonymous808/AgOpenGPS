@@ -29,6 +29,14 @@
     <Content Include="License.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <!-- the implement's own screen (ISOBUS terminal): a native library, 64 bit only as the program is -->
+    <Content Include="Protocols\ISOBUS\Terminal\isoshim.dll" Link="isoshim.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Protocols\ISOBUS\Terminal\THIRD-PARTY-NOTICES.txt" Link="isoshim-license.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <InternalsVisibleTo Include="AgOpenGPS.Tests" />
   </ItemGroup>
 
   <ItemGroup>

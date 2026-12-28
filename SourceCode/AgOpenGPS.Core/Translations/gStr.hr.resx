@@ -8283,4 +8283,34 @@ Učitajte ih iz Config panela i izbornika gore lijevo.</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autopilot ISKLJUČEN - traktor skreće drukčije nego što pokazuje senzor kuta kotača: provjerite senzor i kabel</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Zaslon priključka</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Isključi</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Drugi terminal koristi vezu:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Čekanje ISOBUS veze</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Učitavanje zaslona priključka</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Zaslon priključka nije se mogao učitati</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Nijedan priključak ne odgovara</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Priključak još ne prikazuje nijednu stranicu</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Isključiti zaslon priključka? Priključkom se tada neće moći upravljati odavde.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Priključak ne prihvaća ovaj tekst</value>
+  </data>
 </root>

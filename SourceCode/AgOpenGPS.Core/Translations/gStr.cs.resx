@@ -8283,4 +8283,34 @@ Načtěte z panelu Nastavení a z nabídky vlevo nahoře.</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Automatické řízení vypnuto - traktor zatáčí jinak, než hlásí snímač úhlu kol: zkontrolujte snímač a jeho kabel</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Obrazovka nářadí</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Vypnout</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Spojení používá jiný terminál:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Čekání na připojení ISOBUS</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Načítání obrazovky nářadí</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Obrazovku nářadí se nepodařilo načíst</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Žádné nářadí neodpovídá</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Nářadí zatím nezobrazuje žádnou stránku</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Vypnout obrazovku nářadí? Nářadí pak odsud nepůjde ovládat.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Nářadí tento text nepřijímá</value>
+  </data>
 </root>

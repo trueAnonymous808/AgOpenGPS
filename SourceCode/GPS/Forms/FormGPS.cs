@@ -490,6 +490,7 @@ namespace AgOpenGPS
             displayBrightness = new CWindowsSettingsBrightnessController(Properties.Settings.Default.setDisplay_isBrightnessOn);
 
             isobus = new CISOBUS(this);
+            StartImplementScreenWatch();
 
             //Smart WAS Calibration system
             smartWAS = new CSmartWAS(this);
@@ -1117,6 +1118,7 @@ namespace AgOpenGPS
 
         private void FinishShutdown(int choice)
         {
+            SwitchImplementScreenOff();
             SaveFormGPSWindowSettings();
 
             double minutesSinceStart = ((DateTime.Now - processStartTime).TotalSeconds) / 60;

@@ -8283,4 +8283,34 @@ teensy_loader_cli --mcu=TEENSY40 --port=COM3 firmware.hex</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>自动转向已脱开 - 拖拉机实际转向与车轮角度传感器读数不符：请检查传感器及其线缆</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>农具屏幕</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>另一个终端正在使用该连接：</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>正在等待 ISOBUS 连接</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>正在加载农具屏幕</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>无法加载农具屏幕</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>没有农具应答</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>农具尚未显示任何页面</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>要关闭农具屏幕吗？关闭后将无法在此操作农具。</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>农具不接受此文本</value>
+  </data>
 </root>

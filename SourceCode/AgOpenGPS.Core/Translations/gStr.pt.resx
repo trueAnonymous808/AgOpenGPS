@@ -8285,4 +8285,34 @@ Backup: {1}</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Piloto automático desligado - o trator vira diferente do que indica o sensor de ângulo das rodas: verifique o sensor e o cabo</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Tela da alfaia</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Desligar</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Outro terminal está a usar a ligação:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>À espera da ligação ISOBUS</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>A carregar a tela da alfaia</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Não foi possível carregar a tela da alfaia</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Nenhuma alfaia responde</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>A alfaia ainda não mostra nenhuma página</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Desligar a tela da alfaia? Depois não será possível comandar a alfaia a partir daqui.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>A alfaia não aceita este texto</value>
+  </data>
 </root>

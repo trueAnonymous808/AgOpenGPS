@@ -8288,4 +8288,34 @@ Sicherung: {1}</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autom. Lenkung ausgeschaltet - der Traktor dreht anders, als der Lenkwinkelsensor meldet: Sensor und Kabel prüfen</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Gerätebildschirm</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Ausschalten</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Ein anderes Terminal benutzt die Verbindung:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Warte auf die ISOBUS-Verbindung</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Gerätebildschirm wird geladen</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Der Gerätebildschirm konnte nicht geladen werden</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Kein Gerät antwortet</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Das Gerät zeigt noch keine Seite</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Gerätebildschirm ausschalten? Das Gerät kann dann nicht mehr von hier aus bedient werden.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Das Gerät nimmt diesen Text nicht an</value>
+  </data>
 </root>

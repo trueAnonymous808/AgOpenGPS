@@ -8285,4 +8285,34 @@ Caricale dal pannello Config e dal menu in alto a sinistra.</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Guida automatica disinserita: il trattore curva diversamente da quanto indica il sensore angolo ruote: controlla sensore e cavo</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Schermo dell'attrezzo</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Spegni</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Un altro terminale sta usando la connessione:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>In attesa della connessione ISOBUS</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Caricamento dello schermo dell'attrezzo</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Impossibile caricare lo schermo dell'attrezzo</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Nessun attrezzo risponde</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>L'attrezzo non mostra ancora nessuna pagina</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Spegnere lo schermo dell'attrezzo? L'attrezzo non potrà più essere comandato da qui.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>L'attrezzo non accetta questo testo</value>
+  </data>
 </root>

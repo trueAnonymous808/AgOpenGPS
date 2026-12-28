@@ -1,0 +1,30 @@
+isoshim.dll is the native library of SharpIsoTerm 0.1.4 (https://github.com/chriskinal/SharpIsoTerm), from its NuGet
+package, with one byte changed: the text "%.2f" at offset 0x13CB2B is "%.9f" here. With two decimals the scale of an input
+field (0.025, 0.001) reached the program rounded, and a wrong number went to the implement. The file as it came has the
+SHA-256 0ec4292cd6313b96a1c450b2fdada0c8165d6e28b11010b3387ad94f3754dd44, this one
+f203adf6813f623f9c2698758107743e6d96de458c9d7a84416150403544db82. A newer version needs the same change, as long as
+AFieldsScale_ArrivesAsTheImplementGaveIt fails with it. The classes in this folder follow its C# library and its painter (painter/vtpaint.js).
+SharpIsoTerm includes AgIsoStack++ (https://github.com/Open-Agriculture/AgIsoStack-plus-plus). Both have this licence:
+
+MIT License
+
+Copyright (c) 2026 The SharpIsoTerm contributors
+Copyright (c) 2022-2024 The Open-Agriculture Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

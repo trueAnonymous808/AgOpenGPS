@@ -8285,4 +8285,34 @@ POUŽÍVATE NA VLASTNÉ RIZIKO.</value>
   <data name="UiS_2290" xml:space="preserve">
     <value>Autopilot vypnutý - traktor zatáča inak, ako hovorí snímač uhla kolies: skontrolujte snímač a jeho kábel</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Obrazovka náradia</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Vypnúť</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Spojenie používa iný terminál:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>Čaká sa na pripojenie ISOBUS</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Načítava sa obrazovka náradia</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Obrazovku náradia sa nepodarilo načítať</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Žiadne náradie neodpovedá</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Náradie zatiaľ nezobrazuje žiadnu stránku</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Vypnúť obrazovku náradia? Náradie sa potom odtiaľto nebude dať ovládať.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Náradie tento text neprijíma</value>
+  </data>
 </root>

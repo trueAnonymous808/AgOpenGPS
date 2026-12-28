@@ -8281,4 +8281,34 @@ Buluttan Yükle: açarken her zaman AgShare'deki en son sürümü indirir</value
   <data name="UiS_2290" xml:space="preserve">
     <value>Otomatik direksiyon devreden çıktı - traktör, tekerlek açı sensörünün gösterdiğinden farklı dönüyor: sensörü ve kablosunu kontrol edin</value>
   </data>
+  <data name="UiS_2291" xml:space="preserve">
+    <value>Ekipman ekranı</value>
+  </data>
+  <data name="UiS_2292" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="UiS_2293" xml:space="preserve">
+    <value>Bağlantıyı başka bir terminal kullanıyor:</value>
+  </data>
+  <data name="UiS_2294" xml:space="preserve">
+    <value>ISOBUS bağlantısı bekleniyor</value>
+  </data>
+  <data name="UiS_2295" xml:space="preserve">
+    <value>Ekipmanın ekranı yükleniyor</value>
+  </data>
+  <data name="UiS_2296" xml:space="preserve">
+    <value>Ekipmanın ekranı yüklenemedi</value>
+  </data>
+  <data name="UiS_2297" xml:space="preserve">
+    <value>Hiçbir ekipman yanıt vermiyor</value>
+  </data>
+  <data name="UiS_2298" xml:space="preserve">
+    <value>Ekipman henüz bir sayfa göstermiyor</value>
+  </data>
+  <data name="UiS_2299" xml:space="preserve">
+    <value>Ekipmanın ekranı kapatılsın mı? O zaman ekipman buradan kullanılamaz.</value>
+  </data>
+  <data name="UiS_2300" xml:space="preserve">
+    <value>Ekipman bu metni kabul etmiyor</value>
+  </data>
 </root>
