@@ -1,0 +1,86 @@
+name: Tests
+
+# The whole test suite, spread over several machines. Nothing is published here.
+on:
+  push:
+    branches: [develop]
+    paths: ['SourceCode/**', '.github/**', 'global.json']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# a newer push makes the running round needless
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build
+        run: dotnet build SourceCode/AgOpenGPS.sln -c Release
+      - name: Keep the built tests for the other machines
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-tests
+          path: SourceCode/*Tests/bin/Release/net48/
+          retention-days: 1
+          if-no-files-found: error
+
+  test:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    defaults:
+      run:
+        working-directory: repos/AgOpenGPS
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: repos/AgOpenGPS
+      - name: Firmware repository (some tests read its files)
+        if: matrix.machine == 1
+        uses: actions/checkout@v5
+        with:
+          repository: trueAnonymous808/AOGConfigOMatic
+          path: AOGConfigOMatic
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: repos/AgOpenGPS/global.json
+      - uses: actions/download-artifact@v5
+        with:
+          name: built-tests
+          path: repos/AgOpenGPS/SourceCode
+      - name: Test
+        run: node .github/tests/run-tests.js run ${{ matrix.machine }} ${{ strategy.job-total }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.machine }}
+          path: repos/AgOpenGPS/SourceCode/TestResults/*.trx
+          retention-days: 7
+
+  result:
+    needs: test
+    if: always() && needs.test.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: results-*
+          path: results
+      - name: Add up
+        run: node .github/tests/run-tests.js sum results
