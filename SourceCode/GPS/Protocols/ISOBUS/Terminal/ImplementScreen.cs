@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -25,6 +26,7 @@ namespace AgOpenGPS.Protocols.ISOBUS.Terminal
         private BusLink.Reason why;
         private string detail = "";
         private string broughtUp, cameFrom;     // the implement that was shown for its alarm, and the one before it
+        private string chosen;                  // the one that the operator chose
 
         public ImplementScreen(string pagesFolder, string host, int port, string name)
         {
@@ -67,6 +69,12 @@ namespace AgOpenGPS.Protocols.ISOBUS.Terminal
         public string Shown { get { lock (gate) return (string)implements?["active"]; } }
         public JArray Alarms { get { lock (gate) return alarms; } }
 
+        /// <summary>By its NAME (ISO 11783-5: function 130). The one of AgOpenGPS has pages of its own.</summary>
+        public static bool IsTaskController(string name)
+        {
+            return ulong.TryParse(name, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out ulong n) && (n >> 40 & 0xFF) == 130;
+        }
+
         public bool IsLinked(out BusLink.Reason reason, out string text)
         {
             lock (gate)
@@ -95,7 +103,11 @@ namespace AgOpenGPS.Protocols.ISOBUS.Terminal
         /// <summary>The operator chooses which implement is shown.</summary>
         public void Show(string implement)
         {
-            lock (gate) broughtUp = null;
+            lock (gate)
+            {
+                broughtUp = null;
+                chosen = implement;
+            }
             Terminal.Show(implement);
         }
 
@@ -134,6 +146,7 @@ namespace AgOpenGPS.Protocols.ISOBUS.Terminal
                     lock (gate) implements = m;
                     // The library has forgotten them all: one that comes again brings its pictures anew.
                     if (((JArray)m["list"]).Count == 0) Painter.Clear();
+                    ImplementFirst();
                     break;
                 case "alarms":
                     Alarmed((JArray)m["list"]);
@@ -151,6 +164,21 @@ namespace AgOpenGPS.Protocols.ISOBUS.Terminal
                     return;     // newer than this program
             }
             Changed?.Invoke();
+        }
+
+        // The library shows whose pages were there first, and that is AgOpenGPS' own task controller: it is on the bus before
+        // any implement. Who opens this screen wants the implement.
+        private void ImplementFirst()
+        {
+            string show;
+            lock (gate)
+            {
+                string shown = (string)implements["active"];
+                if (broughtUp != null || shown == chosen || !IsTaskController(shown)) return;
+                show = (string)((JArray)implements["list"]).FirstOrDefault(i => !IsTaskController((string)i["name"])
+                    && (string)i["state"] == "ready" && TerminalPainter.Yes((JObject)i, "selectable"))?["name"];
+            }
+            if (show != null) Terminal.Show(show);
         }
 
         // The library tells of every alarm, but goes on showing the implement that it showed. An alarm has to be seen, the

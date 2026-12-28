@@ -454,6 +454,9 @@ The button on the left bar is there while the task controller shares its bus. Th
 pressed for the first time, and from then on by itself (`setIsobus_isImplementScreenOn`), until "Switch off" in the window.
 The window comes up by itself for a new alarm of the implement, and goes with it if nobody has touched it.
 
+The task controller has pages of its own and is on the bus first. The implement is shown all the same, until the operator
+chooses the button "TC".
+
 A key that is down is always ended: when the finger leaves it, when it goes from the page, when another implement is shown,
 when the window has not confirmed it for 0.6 s, and after a break of the link also if it was let go just before it. What ends
 it is the frame that pressed it with another state, so that it goes to the same implement, whatever is shown by then.

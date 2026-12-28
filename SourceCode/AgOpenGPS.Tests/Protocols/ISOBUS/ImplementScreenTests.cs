@@ -45,7 +45,7 @@ namespace AgOpenGPS.Tests.Protocols.ISOBUS
             // what the implement says goes through the gateway to the terminal, and the other way round
             screen.Terminal.SentByTestImplement = (id, data, extended) =>
             {
-                try { gateway?.Write(BusLinkTests.Gateway.Frame(0, FromImplements(id), extended, data)); }
+                try { gateway?.Write(BusLinkTests.Gateway.Frame(0, FromImplements(id), extended, Claimed(id, data))); }
                 catch (IOException) { }
                 catch (ObjectDisposedException) { }
             };
@@ -82,6 +82,21 @@ namespace AgOpenGPS.Tests.Protocols.ISOBUS
             if (!two || (id >> 16 & 0xFF) >= 240 || (id >> 8 & 0xFF) != 0x27) return id;
             second = (int)(id & 0xFF);
             return id - 0x100;
+        }
+
+        // The one that claims its address first, or second, is a task controller for the terminal.
+        private int controller = -1;
+        private readonly ConcurrentQueue<uint> claimed = new ConcurrentQueue<uint>();
+
+        private byte[] Claimed(uint id, byte[] data)
+        {
+            if ((id >> 16 & 0xFF) != 0xEE) return data;
+            uint address = id & 0xFF;
+            if (!claimed.Contains(address)) claimed.Enqueue(address);
+            if (claimed.ToList().IndexOf(address) != controller) return data;
+            data = (byte[])data.Clone();
+            data[5] = 130;
+            return data;
         }
 
         private void PlugIn()
@@ -183,6 +198,48 @@ namespace AgOpenGPS.Tests.Protocols.ISOBUS
                 TrialImplement.isoshim_test_show(1, TrialImplement.Main);
             });
             Wait("what was there before", () => screen.Alarms.Count == 0 && screen.Shown == first && Mask == TrialImplement.Main);
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void TheImplementComesBeforeTheTaskControllersOwnPages_UnlessTheyAreChosen(int which)
+        {
+            byte[] pool = TrialImplement.Pages();
+            two = true;
+            controller = which;
+            screen.Terminal.Started = () =>
+            {
+                TrialImplement.isoshim_test_implement(0, pool, pool.Length);
+                TrialImplement.isoshim_test_implement(0, pool, pool.Length);
+            };
+            screen.Start();
+            PlugIn();
+            Wait("both", () => screen.Implements.Count(i => (string)i["state"] == "ready") == 2);
+            string tc = (string)screen.Implements.Single(i => ImplementScreen.IsTaskController((string)i["name"]))["name"];
+            string implement = (string)screen.Implements.Single(i => (string)i["name"] != tc)["name"];
+            Wait("the implement's page", () => screen.Shown == implement && Mask == TrialImplement.Main, 5000);
+            Thread.Sleep(300);
+            Assert.That(screen.Shown, Is.EqualTo(implement));
+
+            // the operator wants to see the other one: it stays, also after an alarm of the implement
+            screen.Show(tc);
+            Wait("the task controller's page", () => screen.Shown == tc, 5000);
+            int alarming = 0;
+            for (; ; alarming++)
+            {
+                int number = alarming;
+                Assert.That(number, Is.LessThan(2), "neither of them is the implement");
+                screen.Terminal.Do(() => TrialImplement.isoshim_test_show(number, TrialImplement.Alarm));
+                Wait("an alarm", () => screen.Alarms.Count == 1);
+                if ((string)screen.Alarms[0]["ws"] == implement) break;
+                screen.Terminal.Do(() => TrialImplement.isoshim_test_show(number, TrialImplement.Main));
+                Wait("no alarm", () => screen.Alarms.Count == 0);
+            }
+            Wait("the alarm's page", () => screen.Shown == implement, 5000);
+            screen.Terminal.Do(() => TrialImplement.isoshim_test_show(alarming, TrialImplement.Main));
+            Wait("what the operator chose", () => screen.Alarms.Count == 0 && screen.Shown == tc, 5000);
+            Thread.Sleep(300);
+            Assert.That(screen.Shown, Is.EqualTo(tc));
         }
 
         [Test]

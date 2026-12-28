@@ -186,6 +186,7 @@ namespace AgOpenGPS
             var alarms = new HashSet<string>(screen.Alarms.Select(a => (string)a["ws"]));
             List<JToken> all = screen.Implements.Where(i => TerminalPainter.Yes((JObject)i, "selectable") || alarms.Contains((string)i["name"])).ToList();
             if (all.Count < 2) all.Clear();
+            all = all.OrderBy(i => ImplementScreen.IsTaskController((string)i["name"])).ToList();
             string shown = screen.Shown;
             string now = string.Join(";", all.Select(i => (string)i["name"] + alarms.Contains((string)i["name"]) + (shown == (string)i["name"])));
             if ((string)choices.Tag == now) return;
@@ -194,7 +195,9 @@ namespace AgOpenGPS
             foreach (JToken i in all)
             {
                 string name = (string)i["name"];
-                Button b = NavUi.Tile(NavUi.Tr("Implement") + " " + (int)i["address"], 0, 0, 150, 38, 12f);
+                // "TC" is what every terminal calls it, in every language
+                string title = ImplementScreen.IsTaskController(name) ? "TC" : NavUi.Tr("Implement") + " " + (int)i["address"];
+                Button b = NavUi.Tile(title, 0, 0, 150, 38, 12f);
                 b.Margin = new Padding(0, 0, 4, 0);
                 if (alarms.Contains(name)) NavUi.Accent(b, Color.FromArgb(255, 205, 205), Color.Firebrick);
                 else if (name == shown) NavUi.Accent(b, Color.FromArgb(214, 226, 242), Color.RoyalBlue);
