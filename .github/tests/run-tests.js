@@ -7,19 +7,19 @@ const source = path.resolve(__dirname, '..', '..', 'SourceCode');
 
 function parts() {
     const list = [];
-    // cost: about how many seconds of one core it takes, only used to share the work out evenly
+    // cost: about how many seconds of one core it takes, only used to share the work out evenly (measured on GitHub)
     const add = (name, cost, filter, project = 'AgOpenGPS.Tests', more = {}) => list.push({ name, cost, filter, project, ...more });
 
     // the firmware repository lies beside this one only on the first machine; the NTRIP tests keep to times, nothing runs beside them
-    add('AgLibrary', 80, '', 'AgLibrary.Tests', { machine: 1 });
-    add('Ntrip', 60, '', 'AgLibrary.Ntrip.Tests', { machine: 1, alone: true });
+    add('AgLibrary', 52, '', 'AgLibrary.Tests', { machine: 1 });
+    add('Ntrip', 200, '', 'AgLibrary.Ntrip.Tests', { machine: 1, alone: true });
     add('Core', 10, '', 'AgOpenGPS.Core.Tests');
 
     const full = 'FullyQualifiedName';
     const shapes = {
-        Pond: [220, 60, 65], Notch: [175, 40, 45], LShape: [165, 25, 30], CurvedSide: [165, 25, 40], Pentagon: [150, 20, 25],
-        Rectangle: [140, 25, 30], Turned37: [80, 20, 20], SkewedEnd: [70, 20, 20], Parallelogram: [65, 20, 20], Triangle: [65, 20, 20],
-        Diamond: [60, 20, 20], Clockwise: [50, 20, 25], Recorded: [40, 20, 25], NarrowStrip: [30, 15, 15], Tiny: [10, 10, 10]
+        Pond: [79, 75, 114], Notch: [62, 70, 66], LShape: [38, 61, 64], CurvedSide: [83, 56, 55], Pentagon: [47, 34, 47],
+        Rectangle: [47, 37, 40], Turned37: [31, 21, 34], SkewedEnd: [41, 50, 46], Parallelogram: [68, 43, 36], Triangle: [42, 30, 19],
+        Diamond: [41, 13, 24], Clockwise: [47, 22, 36], Recorded: [29, 30, 59], NarrowStrip: [37, 17, 30], Tiny: [12, 8, 23]
     };
     let others = '';
     for (const [shape, [drill, disc, rest]] of Object.entries(shapes)) {
@@ -32,20 +32,20 @@ function parts() {
 
     const field = `${full}~FieldTractorTests`;
     const hours = 'HoursOfWork_TheSensors', slow = 'ItComesOntoTheLineSlowly', worse = 'NothingIsHeldWorse', steep = 'ComingOnSteeply';
-    for (let i = 0; i < 4; i++) add(`field_hours${i}`, 130, `${full}~${hours}&Name~\\(${i}\\)`);
-    add('field_slowly', 100, `${full}~${slow}`);
-    add('field_worse6', 180, `${field}&${full}~${worse}&Name!~12`);
-    add('field_worse12', 100, `${field}&${full}~${worse}&Name~12`);
-    add('field_steep', 80, `${field}&${full}~${steep}`);
-    add('field', 200, `${field}&${full}!~${hours}&${full}!~${slow}&${full}!~${worse}&${full}!~${steep}`);
+    for (let i = 0; i < 4; i++) add(`field_hours${i}`, 50, `${full}~${hours}&Name~\\(${i}\\)`);
+    add('field_slowly', 67, `${full}~${slow}`);
+    add('field_worse6', 125, `${field}&${full}~${worse}&Name!~12`);
+    add('field_worse12', 58, `${field}&${full}~${worse}&Name~12`);
+    add('field_steep', 110, `${field}&${full}~${steep}`);
+    add('field', 154, `${field}&${full}!~${hours}&${full}!~${slow}&${full}!~${worse}&${full}!~${steep}`);
     others += `&${full}!~FieldTractorTests`;
 
     const tuned = `${full}~AutoTuneFieldTests`;
-    add('tunefield_a', 95, `${tuned}&(Name~Well|Name~Everything|Name~Slow)`);
-    add('tunefield_b', 85, `${tuned}&Name!~Well&Name!~Everything&Name!~Slow`);
+    add('tunefield_a', 46, `${tuned}&(Name~Well|Name~Everything|Name~Slow)`);
+    add('tunefield_b', 50, `${tuned}&Name!~Well&Name!~Everything&Name!~Slow`);
     add('comparison', 5, `${full}~Comparison${others}`);
     add('tune', 20, `${full}!~Comparison&${full}~Tune&${full}!~AutoTuneFieldTests${others}`);
-    add('rest', 120, `${full}!~Comparison&${full}!~Tune${others}`);
+    add('rest', 61, `${full}!~Comparison&${full}!~Tune${others}`);
     return list;
 }
 
@@ -92,6 +92,7 @@ async function runShare(machine, machines, atOnce) {
 
 function sum(folder) {
     const files = fs.readdirSync(folder, { recursive: true }).map(String).filter(f => f.endsWith('.trx'));
+    let total = 0;
     const count = {}, seen = new Map(), failed = [], twice = [];
     for (const f of files) {
         const text = fs.readFileSync(path.join(folder, f), 'utf8');
@@ -99,19 +100,21 @@ function sum(folder) {
             const get = key => (m[1].match(new RegExp(`\\b${key}="([^"]*)"`)) || [])[1];
             const outcome = get('outcome'), id = get('testId'), name = get('testName');
             count[outcome] = (count[outcome] || 0) + 1;
-            if (seen.has(id)) twice.push(name); else seen.set(id, f);
+            total++;
+            if (!seen.has(id)) seen.set(id, f);
+            else if (seen.get(id) !== f) twice.push(name);   // (tests of the same name in one part are different ones)
             if (outcome === 'Failed') failed.push(name);
         }
     }
     const names = files.map(f => path.basename(f, '.trx'));
     const missing = parts().map(p => p.name).filter(n => !names.includes(n));
-    const lines = [`### ${seen.size} tests: ` + Object.entries(count).map(([k, v]) => `${v} ${k}`).join(', ')];
+    const lines = [`### ${total} tests: ` + Object.entries(count).map(([k, v]) => `${v} ${k}`).join(', ')];
     if (failed.length) lines.push('', 'Failed:', ...failed.map(n => `- \`${n}\``));
     if (missing.length) lines.push('', 'Parts without a result: ' + missing.join(', '));
     if (twice.length) lines.push('', 'Run more than once: ' + twice.join(', '));
     console.log(lines.join('\n'));
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
-    process.exit(failed.length || missing.length || twice.length || !seen.size ? 1 : 0);
+    process.exit(failed.length || missing.length || twice.length || !total ? 1 : 0);
 }
 
 const [mode, a, b, c] = process.argv.slice(2);
