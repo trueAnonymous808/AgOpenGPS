@@ -111,6 +111,8 @@ it, over TCP on `127.0.0.1:2323`. Each message is a type (1 byte), a length (1 b
 | 5 | CLOSE | Why the link ends: 1 version, 2 busy (another terminal has it), 3 timeout, 4 protocol, 5 shutting down |
 
 A task controller that does not share its bus is asked once a second and nothing comes of it: the button stays away.
+The one that shares it is [AOG-TaskController v1.21.0-beta.1](https://github.com/trueAnonymous808/AOG-TaskController/releases) or
+later of our own fork, where the link in AgIO's ISOBUS window leads.
 
 ## Data Flow
 

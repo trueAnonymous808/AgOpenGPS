@@ -164,7 +164,8 @@ namespace AgIO
             {
                 Process.Start(new ProcessStartInfo
                 {
-                    FileName = "https://www.github.com/GwnDaan/AOG-TaskController",
+                    // the one that shares its CAN adapter, which the implement's own screen needs
+                    FileName = "https://github.com/trueAnonymous808/AOG-TaskController/releases",
                     UseShellExecute = true // Required to open URLs in the browser
                 });
             }

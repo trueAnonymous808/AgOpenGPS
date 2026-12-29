@@ -207,10 +207,10 @@
             this.linkDownloadIsobus.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold);
             this.linkDownloadIsobus.Location = new System.Drawing.Point(3, 18);
             this.linkDownloadIsobus.Name = "linkDownloadIsobus";
-            this.linkDownloadIsobus.Size = new System.Drawing.Size(390, 18);
+            this.linkDownloadIsobus.Size = new System.Drawing.Size(468, 18);
             this.linkDownloadIsobus.TabIndex = 182;
             this.linkDownloadIsobus.TabStop = true;
-            this.linkDownloadIsobus.Text = "https://github.com/GwnDaan/AOG-TaskController";
+            this.linkDownloadIsobus.Text = "https://github.com/trueAnonymous808/AOG-TaskController";
             this.linkDownloadIsobus.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkDownloadIsobus_LinkClicked);
             // 
             // textBoxRcv
