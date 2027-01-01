@@ -1,5 +1,7 @@
 # AgOpenGPS
 
+**English** · [Magyar](README.hu.md) · [Русский](README.ru.md)
+
 [![GitHub Release](https://img.shields.io/github/v/release/trueAnonymous808/AgOpenGPS)](https://github.com/trueAnonymous808/AgOpenGPS/releases/latest)
 [![Languages](https://img.shields.io/badge/languages-27%20complete-brightgreen)](#languages)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
